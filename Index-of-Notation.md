@@ -5,11 +5,11 @@ In the code, a low-dimensional quantity ends with an underscore, so that the mod
 
 | Symbol | Code | Description |
 | :----: | :--- | :---------- |
-| <img src="./img/notation/eq01.svg"> | `n`  | Dimension of the full-order system (large) |
-| <img src="./img/notation/eq02.svg"> | `r`  | Dimension of the reduced-order system (small) |
-| <img src="./img/notation/eq03.svg"> | `m`  | Dimension of the input **u** |
-| <img src="./img/notation/eq05.svg"> | `k`  | Number of state snapshots, i.e., the number of training points |
-| <img src="./img/notation/eq06.svg"> | `s`  | Number of parameter samples for parametric training |
+| <img src="./img/notation/eq01.svg"> | `n` | Dimension of the full-order system (large) |
+| <img src="./img/notation/eq02.svg"> | `r` | Dimension of the reduced-order system (small) |
+| <img src="./img/notation/eq03.svg"> | `m` | Dimension of the input **u** |
+| <img src="./img/notation/eq05.svg"> | `k` | Number of state snapshots, i.e., the number of training points |
+| <img src="./img/notation/eq06.svg"> | `s` | Number of parameter samples for parametric training |
 | <img src="./img/notation/eq07.svg"> | `p` | Dimension of the parameter space |
 | <img src="./img/notation/eq08.svg"> | `d` | Number of columns of the data matrix _D_ |
 
