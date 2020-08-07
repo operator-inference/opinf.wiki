@@ -101,16 +101,21 @@ where
 and where **1**<sub>_k_</sub> is a _k_-vector of 1's and _d(r,m) = 1 + r + r<sup>2</sup> + m_.
 For our purposes, the ⊗ operator between matrices denotes a column-wise Kronecker product, sometimes called the [Khatri-Rao product](https://en.wikipedia.org/wiki/Kronecker_product#Khatri%E2%80%93Rao_product).
 
+It can be shown [\[1\]](./References) that, under some idealized assumptions, the operators inferred by solving this data-driven minimization problem converge to the operators computed by explicit projection.
+The key idea, however, is that the inferred operators can be cheaply computed without knowing the full-order model.
+This is very convenient in "glass box" situations where the FOM is given by a legacy code for complex simulations but the target dynamics are known.
+
+### Regularization
+
 The minimization problem given above decouples into _r_ independent ordinary least-squares problems, one for each of the columns of **O**<sup>T</sup>.
-Though each independent sub-problem is typically well-posed, the problem is susceptible to noise (from model misspecification, the truncation of the basis, numerical estimation of time derivatives, etc.) and can therefore suffer from overfitting.
+Though each of the independent sub-problems are typically well-posed, they are also susceptible to noise from model misspecification, the truncation of the basis, numerical estimation of time derivatives, etc., and can therefore suffer from overfitting.
 To combat this, the problems can be regularized with a Tikhonov penalization.
 In this case, the complete minimization problem is given by
 
 <p align="center"><img src="./img/details/eq15.svg"></p>
 
-It can be shown [\[1\]](./References) that, under some idealized assumptions, the operators inferred by solving this data-driven minimization problem converge to the operators computed by explicit projection.
-The key idea, however, is that _the inferred operators can be cheaply computed without knowing the full-order model_.
-This is very convenient in "glass box" situations where the FOM is given by a legacy code for complex simulations but the target dynamics are known.
+where **o**<sub>_i_</sub> is the _i_th row of **O** and **r**<sub>_i_</sub> is the _i_th row of **R**.
+Selecting an appropriate regularizer **𝚪** is somewhat problem dependent; see [\[10\]](./References) for a principled approach.
 
 ### Implementation Note: The Kronecker Product
 
@@ -120,7 +125,7 @@ To avoid these redundancies, we introduce a "compact" Kronecker product which on
 
 <p align="center"><img src="./img/details/eq16.svg"></p>
 
-The dimension _r(r+1)/2_ arises because we choose _2_ of _r_ entries _without replacement_, i.e., this is a _multiset_ coefficient:
+The dimension _r(r+1)/2_ arises because we choose _2_ of _r_ entries without replacement, i.e., this is a multiset coefficient:
 
 <p align="center"><img src="./img/details/eq17.svg"></p>
 
@@ -137,7 +142,7 @@ For instance, we can learn a discrete ROM of the form
 <p align="center"><img src="./img/details/eq18.svg"></p>
 
 The procedure is the same as described in the previous section with the exception that the snapshot matrix **X** has columns **x**<sub>_j_</sub> for _j = 0,1,...,k-1_, while the right-hand side matrix **R** has columns **x**<sub>_j_</sub> for _j = 1,2,...,k_.
-That is, the (not yet regularized) least-squares problem to be solved has the form
+Thus, the (not yet regularized) least-squares problem to be solved has the form
 
 <p align="center"><img src="./img/details/eq19.svg"></p>
 
