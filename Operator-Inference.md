@@ -114,7 +114,7 @@ In this case, the complete minimization problem is given by
 
 <p align="center"><img src="./img/details/eq15.svg"></p>
 
-where **o**<sub>_i_</sub> is the _i_th row of **O** and **r**<sub>_i_</sub> is the _i_th row of **R**.
+where **o**<sub>_i_</sub> is row _i_ of **O** and **r**<sub>_i_</sub> is row _i_ of **R**.
 Selecting an appropriate regularizer **𝚪** is somewhat problem dependent; see [\[10\]](./References) for a principled approach.
 
 ### Implementation Note: The Kronecker Product
