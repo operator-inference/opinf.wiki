@@ -115,7 +115,7 @@ arXiv:2007.14079.
 ([Download](https://arxiv.org/pdf/2007.14079.pdf))<details><summary>BibTeX</summary><pre>
 @article{SGBK2020OpInfAffine,
   title   = {Data-Driven Learning of Reduced-order Dynamics for a Parametrized Shallow Water Equation},
-  author  = {Y{\i}ld{\i}z, S. and Goyal, P. and Benner, P. and Karas{\"o}zen, B.},
+  author  = {Y{\i}ld{\i}z, S. and Goyal, P. and Benner, P. and Karas{\\"o}zen, B.},
   journal = {arXiv preprint arXiv:2007.14079},
   year    = {2020}
 }</pre></details>
