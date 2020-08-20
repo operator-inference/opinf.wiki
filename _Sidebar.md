@@ -1,6 +1,6 @@
 [**Operator Inference**](./Operator-Inference): a brief mathematical summary of Operator Inference and some of its extensions.
 
-[**Installation**](./Installation): install commands with pip and/or git.
+[**Installation**](./Installation): getting set up with `pip` and/or `git`.
 
 [**API Reference**](./API-Reference): complete `rom_operator_inference` documentation.
 
