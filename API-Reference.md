@@ -13,6 +13,8 @@ This page contains code documentation for `rom_operator_inference` classes and f
     - [**InferredDiscreteROM**](#inferreddiscreterom)
     - [**InterpolatedInferredContinuousROM**](#interpolatedinferredcontinuousrom)
     - [**InterpolatedInferredDiscreteROM**](#interpolatedinferreddiscreterom)
+    - [**AffineInferredContinuousROM**](#affineinferredcontinuousrom)
+    - [**AffineInferredDiscreteROM**](#affineinferreddiscreterom)
     - [**IntrusiveContinuousROM**](#intrusivecontinuousrom)
     - [**IntrusiveDiscreteROM**](#intrusivediscreterom)
     - [**AffineIntrusiveContinuousROM**](#affineintrusivecontinuousrom)
@@ -37,17 +39,17 @@ Each class corresponds to a type of full-order model (continuous vs. discrete, n
 | `InferredDiscreteROM` | <img src="./img/documentation/eq02.svg"> | Operator Inference |
 | `InterpolatedInferredContinuousROM` | <img src="./img/documentation/eq04.svg"> | Operator Inference |
 | `InterpolatedInferredDiscreteROM` | <img src="./img/documentation/eq05.svg"> | Operator Inference |
+| `AffineInferredContinuousROM` | <img src="./img/documentation/eq07.svg"> | Operator Inference |
+| `AffineInferredDiscreteROM` | <img src="./img/documentation/eq08.svg"> | Operator Inference |
 | `IntrusiveContinuousROM` | <img src="./img/documentation/eq01.svg"> | Intrusive Projection |
 | `IntrusiveDiscreteROM` | <img src="./img/documentation/eq02.svg"> | Intrusive Projection |
 | `AffineIntrusiveContinuousROM` | <img src="./img/documentation/eq07.svg"> | Intrusive Projection |
 | `AffineIntrusiveDiscreteROM` | <img src="./img/documentation/eq08.svg"> | Intrusive Projection |
 
-<!-- | `AffineInferredContinuousROM` | <img src="https://latex.codecogs.com/svg.latex?\frac{d}{dt}\mathbf{x}(t;\boldsymbol{\mu})=\mathbf{f}(t,\mathbf{x}(t),\mathbf{u}(t);\boldsymbol{\mu})"> | Operator Inference | -->
-<!-- | `AffineInferredDiscreteROM` | <img src="https://latex.codecogs.com/svg.latex?\mathbf{x}_{k+1}=\mathbf{f}(\mathbf{x}_{k},\mathbf{u}_{k};\boldsymbol{\mu})"> | Operator Inference | -->
 
 The following function may be helpful for selecting an appropriate class.
 
-**`select_model(time, rom_strategy, parametric=False)`**: select the appropriate ROM model class for the situation.
+**`select_model_class(time, rom_strategy, parametric=False)`**: select the appropriate ROM model class for the situation.
 Parameters:
 - `time`: The type of full-order model to be reduced, either `"continuous"` or `"discrete"`.
 - `rom_strategy`: Whether to use Operator Inference (`"inferred"`) or intrusive projection (`"intrusive"`) to compute the operators of the reduced model.
@@ -178,7 +180,7 @@ This class constructs a reduced-order model for the continuous, nonparametric sy
 via Operator Inference [\[1\]](#references).
 That is, given snapshot data, a basis, and a form for a reduced model, it computes the reduced model operators by solving an ordinary least-squares problem (see [**Operator-Inference**](./Operator-Inference)).
 
-**`InferredContinuousROM.fit(Vr, X, Xdot, U=None, P=0)`**: Compute the operators of the reduced-order model that best fit the data.
+**`InferredContinuousROM.fit(Vr, X, Xdot, U=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
     - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected (for example, a POD basis matrix; see [`pre.pod_basis()`](#preprocessing-tools)). Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrix `X`. If given as `None`, `X` is assumed to be the projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X** and `Xdot` is assumed to be the projected time derivative matrix.
     - `X`: An _n_ x _k_ snapshot matrix of solutions to the full-order model, or the _r_ x _k_ projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**. Each column is one snapshot.
@@ -206,7 +208,7 @@ This class constructs a reduced-order model for the discrete, nonparametric syst
 
 via Operator Inference.
 
-**`InferredDiscreteROM.fit(Vr, X, U=None, P=0)`**: Compute the operators of the reduced-order model that best fit the data.
+**`InferredDiscreteROM.fit(Vr, X, U=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
     - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrix `X`. If given as `None`, `X` is assumed to be the projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**.
     - `X`: An _n_ x _k_ snapshot matrix of solutions to the full-order model, or the _r_ x _k_ projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**. Each column is one snapshot.
@@ -232,7 +234,7 @@ This class constructs a reduced-order model for the continuous, parametric syste
 via Operator Inference.
 The strategy is to take snapshot data for several parameter samples and a global basis, compute a reduced model for each parameter sample via Operator Inference, then construct a general parametric model by interpolating the entries of the inferred operators [\[1\]](#references).
 
-**`InterpolatedInferredContinuousROM.fit(Vr, µs, Xs, Xdots, Us=None, P=0)`**: Compute the operators of the reduced-order model that best fit the data.
+**`InterpolatedInferredContinuousROM.fit(Vr, µs, Xs, Xdots, Us=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
     - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub> and `Xdots` is assumed to be the list of projected time derivative matrices.
     - `µs`: The _s_ parameter values corresponding to the snapshot sets.
@@ -262,7 +264,7 @@ This class constructs a reduced-order model for the continuous, parametric syste
 via Operator Inference.
 The strategy is to take snapshot data for several parameter samples and a global basis, compute a reduced model for each parameter sample via Operator Inference, then construct a general parametric model by interpolating the entries of the inferred operators [\[1\]](#references).
 
-**`InterpolatedInferredDiscreteROM.fit(Vr, µs, Xs, Us=None, P=0)`**: Compute the operators of the reduced-order model that best fit the data.
+**`InterpolatedInferredDiscreteROM.fit(Vr, µs, Xs, Us=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
     - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub>.
     - `µs`: The _s_ parameter values corresponding to the snapshot sets.
@@ -280,6 +282,70 @@ The strategy is to take snapshot data for several parameter samples and a global
     - `U`: The inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
 - **Returns**
     - `X_ROM`: The _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition; or, if `Vr=None` in `fit()`, the _r_ x _n_<sub>_t_</sub> solution in the reduced-order space. Each column is one iteration of the solution.
+
+
+### AffineInferredContinuousROM
+
+This class constructs a reduced-order model via Operator Inference for the continuous, affinely parametric system
+
+<p align="center"><img src="./img/documentation/eq31.svg"></p>
+
+where the operators that define **f** may only depend affinely on the parameter, e.g.,
+
+<p align="center"><img src="./img/documentation/eq32.svg"></p>
+
+**`AffineInferredContinuousROM.fit(Vr, µs, affines, Xs, Xdots, Us=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
+- **Parameters**
+    - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub> and `Xdots` is assumed to be the list of projected time derivative matrices.
+    - `µs`: The _s_ parameter values corresponding to the snapshot sets.
+    - `affines` A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
+    - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
+    - `Xdots`: List of _s_ snapshot time derivative matrices, each _n_ x _k_ (full-order velocities) or _r_ x _k_ (projected velocities).  The _i_th array `Xdots[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Xdots[i][:,j]`, is the time derivative d**x**/dt for the corresponding snapshot column `Xs[i][:,j]`.
+    - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
+    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+- **Returns**:
+    - The trained `AffineInferredContinuousROM` object.
+
+**`AffineInferredContinuousROM.predict(µ, x0, t, u=None, **options)`**: Simulate the learned reduced-order model at the given parameter value with [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
+- **Parameters**
+    - `µ`: The parameter value at which to simulate the model.
+    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `t`: The time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
+    - `u`: The input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
+    - Other keyword arguments for [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
+- **Returns**
+    - `X_ROM`: The _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`. Each column is one snapshot of the solution.
+
+
+### AffineInferredDiscreteROM
+
+This class constructs a reduced-order model via Operator Inference for the discrete, affinely parametric system
+
+<p align="center"><img src="./img/documentation/eq34.svg"></p>
+
+where the operators that define **f** may only depend affinely on the parameter, e.g.,
+
+<p align="center"><img src="./img/documentation/eq32.svg"></p>
+
+**`AffineInferredDiscreteROM.fit(Vr, µs, affines, Xs, Us, P)`**: Compute the operators of the reduced-order model via Operator Inference.
+- **Parameters**:
+    - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub>.
+    - `µs`: The _s_ parameter values corresponding to the snapshot sets.
+    - `affines` A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
+    - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
+    - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
+    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+- **Returns**:
+    - The trained `AffineInferredDiscreteROM` object.
+
+**`AffineInferredDiscreteROM.predict(µ, x0, niters, U=None)`**: Step forward the learned ROM `niters` steps at the given parameter value.
+- **Parameters**
+    - `µ`: The parameter value at which to simulate the model.
+    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `niters`: The number of times to step the system forward.
+    - `U`: The inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
+- **Returns**
+    - `X_ROM`: The _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition. Each column is one iteration of the solution.
 
 
 ### IntrusiveContinuousROM
@@ -377,7 +443,7 @@ The class requires the actual full-order operators (**c**, **A**, **H**, and/or 
 
 ### AffineIntrusiveDiscreteROM
 
-This class constructs a reduced-order model for the continuous, affinely parametric system
+This class constructs a reduced-order model for the discrete, affinely parametric system
 
 <p align="center"><img src="./img/documentation/eq34.svg"></p>
 
