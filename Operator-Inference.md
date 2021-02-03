@@ -129,8 +129,7 @@ The dimension _r(r+1)/2_ arises because we choose _2_ of _r_ entries without rep
 
 <p align="center"><img src="./img/details/eq17.svg"></p>
 
-When the compact Kronecker product is used, we call the resulting inferred quadratic operator **H**<sub>c</sub> instead of **H**.
-We similarly define a cubic compact product recursively with the quadratic compact product and call the resulting cubic inferred operator **G**<sub>c</sub> instead of **G**.
+We similarly define a cubic compact product recursively with the quadratic compact product.
 
 ## Extensions and Variations
 

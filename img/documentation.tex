@@ -278,7 +278,7 @@
 
 % lp error --------------------------------------------------------------------
 \begin{align*}
-    \|\xfom\|_{\ell^p}
+    \|\xfom\|_{p}
     = \begin{cases}
     \left(\displaystyle\sum_{i=1}^{n}|x_i|^p\right)^{1/p} & p < \infty,
     \\ & \\
@@ -289,7 +289,7 @@
 % normalized absolute error ---------------------------------------------------
 \begin{align*}
     \textrm{norm\_abs\_error}_j
-    = \frac{\|\xfom_j - \mathbf{y}_j\|_{\ell^p}}{\max_{l=1,\ldots,k}\|\xfom_l\|_{\ell^p}},
+    = \frac{\|\xfom_j - \mathbf{y}_j\|_{p}}{\max_{l=1,\ldots,k}\|\xfom_l\|_{p}},
     \quad
     j = 1,\ldots,k.
 \end{align*}
@@ -298,30 +298,58 @@
 \begin{align*}
     \|\xfom(\cdot)\|_{L^p([a,b])}
     = \begin{cases}
-    \left(\displaystyle\int_{a}^{b}\|\xfom(t)\|_{\ell^p}^p\:dt\right)^{1/p} & p < \infty,
+    \left(\displaystyle\int_{a}^{b}\|\xfom(t)\|_{p}^p\:dt\right)^{1/p} & p < \infty,
     \\ & \\
-    \sup_{t\in[a,b]}\|\xfom(t)\|_{\ell^\infty} & p = \infty.
+    \sup_{t\in[a,b]}\|\xfom(t)\|_{\infty} & p = \infty.
     \end{cases}
 \end{align*}
 
 % Trapezoidal rule for Lp norm ------------------------------------------------
 \begin{gather*}
-    \int_{a}^{b}\|\xfom(t)\|_{\ell^p}^{p}\:dt
+    \int_{a}^{b}\|\xfom(t)\|_{p}^{p}\:dt
     \approx \delta t\left(
-        \frac{1}{2}\|\xfom(t_0)\|_{\ell^p}^p
-        + \sum_{j=1}^{k-2}\|\xfom(t_j)\|_{\ell^p}^p
-        + \frac{1}{2}\|\xfom(t_{k-1})\|_{\ell^p}^p
+        \frac{1}{2}\|\xfom(t_0)\|_{p}^p
+        + \sum_{j=1}^{k-2}\|\xfom(t_j)\|_{p}^p
+        + \frac{1}{2}\|\xfom(t_{k-1})\|_{p}^p
     \right),
     \\
     a = t_0 < t_1 < \cdots < t_{k-1} = b.
 \end{gather*}
 
-% Utility functions ===========================================================
+% Least-squares Solvers =======================================================
+
+% General least-squares problem -----------------------------------------------
+\begin{align*}
+    \min_{\mathbf{x}_{1},\ldots,\mathbf{x}_{r}}
+    \sum_{j=1}^{r}\|\mathbf{A}\mathbf{x}_{j} - \mathbf{b}_{j}\|_{2}^{2}
+    + \|\Reg_{j}\mathbf{x}_{j}\|_{2}^{2},
+    \qquad\qquad(\textrm{LS})
+\end{align*}
 
 % Regularized least squares ---------------------------------------------------
-
 \begin{align*}
-    \min_{\xfom}\|\mathbf{A}\mathbf{x} - \mathbf{b}\|_{\ell^2}^2 + \|\Reg\mathbf{x}\|_{\ell^2}^2
+    \mathbf{x}_{j}
+    &= \sum_{i=1}^{d}\frac{\sigma_{i}}{\sigma_{i}^2 + \lambda^{2}}
+        \mathbf{v}_{i}\mathbf{u}_{i}^\top\mathbf{b}_{j},
+    &
+    \mathbf{A}
+    &= \sum_{i=1}^{d}\sigma_{i}\mathbf{u}_{i}\mathbf{v}_{i}^\top.
 \end{align*}
+
+% Regularized least squares decoupled -----------------------------------------
+\begin{align*}
+    \mathbf{x}_{j}
+    &= \sum_{i=1}^{d}\frac{\sigma_{i}}{\sigma_{i}^2 + \lambda^{2}_{j}}
+        \mathbf{v}_{i}\mathbf{u}_{i}^\top\mathbf{b}_{j},
+    &
+    \mathbf{A}
+    &= \sum_{i=1}^{d}\sigma_{i}\mathbf{u}_{i}\mathbf{v}_{i}^\top.
+\end{align*}
+
+% % Modified Normal equations -------------------------------------------------
+% \begin{align*}
+%     \left(\mathbf{A}^\top\mathbf{A} + \boldsymbol{\Gamma}^\top\boldsymbol{\Gamma}\right)\mathbf{x}_{j}
+%     = \mathbf{A}^\top\mathbf{b}_{j}.
+% \end{align*}
 
 \end{document}

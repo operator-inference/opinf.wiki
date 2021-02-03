@@ -19,6 +19,11 @@ This page contains code documentation for `rom_operator_inference` classes and f
     - [**IntrusiveDiscreteROM**](#intrusivediscreterom)
     - [**AffineIntrusiveContinuousROM**](#affineintrusivecontinuousrom)
     - [**AffineIntrusiveDiscreteROM**](#affineintrusivediscreterom)
+- [**Least-squares Solvers**](#least-squares-solvers)
+    - [**lstsq.SolverL2**](#lstsq.solverl2)
+    - [**lstsq.SolverL2Decoupled**](#lstsq.solverl2decoupled)
+    - [**lstsq.SolverTikhonov**](#lstsq.solvertikhonov)
+    - [**lstsq.SolverTikhonovDecoupled**](#lstsq.solvertikhonovdecoupled)
 - [**Preprocessing**](#preprocessing-tools)
 - [**Postprocessing**](#postprocessing-tools)
 - [**Utility Functions**](#utility-functions)
@@ -51,7 +56,7 @@ The following function may be helpful for selecting an appropriate class.
 
 **`select_model_class(time, rom_strategy, parametric=False)`**: select the appropriate ROM model class for the situation.
 Parameters:
-- `time`: The type of full-order model to be reduced, either `"continuous"` or `"discrete"`.
+- `time`: Type of full-order model to be reduced, either `"continuous"` or `"discrete"`.
 - `rom_strategy`: Whether to use Operator Inference (`"inferred"`) or intrusive projection (`"intrusive"`) to compute the operators of the reduced model.
 - `parametric`: Whether or not the model depends on an external parameter, and how to handle the parametric dependence. Options:
     - `False` (default): the problem is nonparametric.
@@ -99,13 +104,13 @@ All `ROM` classes have the following attributes.
     - `has_inputs`: boolean, whether or not there is an input term **Bu**.
     <!-- - `has_outputs`: boolean, whether or not there is an output **Cx**_. -->
 
-- Dimensions, learned in `fit()`:
-    - `n`: The dimension of the original model
-    - `r`: The dimension of the learned reduced-order model
-    - `m`: The dimension of the input **u**, or `None` if `'B'` is not in `modelform`.
-    <!-- - `l`: The dimension of the output **y**, or `None` if `has_outputs` is `False`. -->
+- Dimensions, set in `fit()`:
+    - `n`: Dimension of the original model
+    - `r`: Dimension of the learned reduced-order model
+    - `m`: Dimension of the input **u**, or `None` if `'B'` is not in `modelform`.
+    <!-- - `l`: Dimension of the output **y**, or `None` if `has_outputs` is `False`. -->
 
-- Reduced operators `c_`, `A_`, `H_`, `Hc_`, `G_`, `Gc_`, and `B_`, learned in `fit()`: the [NumPy](https://numpy.org/) arrays corresponding to the learned parts of the reduced-order model.
+- Reduced operators `c_`, `A_`, `H_`, `G_`, and `B_`, learned in `fit()`: the [NumPy](https://numpy.org/) arrays corresponding to the learned parts of the reduced-order model.
 Set to `None` if the operator is not included in the prescribed `modelform` (e.g., if `modelform="AHG"`, then `c_` and `B_` are `None`).
 
 - Basis matrix `Vr`: the _n_ x _r_ basis defining the mapping between the _n_-dimensional space of the full-order model and the reduced _r_-dimensional subspace of the reduced-order model (e.g., POD basis).
@@ -144,12 +149,7 @@ def f_(x_, u):
         Input vector of length m corresponding to the state.
     """
 ```
-The input argument `u` is **only** present if `B` is in `modelform`.
-Therefore, the signature of `f_` is one of the following.
-|                | Continuous   | Discrete   |
-| -------------: | :----------- | ---------- |
-| **Has inputs** | `f_(t,x_,u)` | `f_(x_,u)` |
-| **No inputs**  | `f_(t,x_)`   | `f_(x_)`   |
+The input argument `u` is only used if `B` is in `modelform`.
 
 ### Model Persistence
 
@@ -158,8 +158,8 @@ Such files store metadata for the model class and structure, the reduced-order m
 
 **`load_model(loadfile)`**: Load a serialized model from an HDF5 file, created previously from a ROM object's `save_model()` method.
 
-**`ROMclass.save_model(savefile, save_basis=True, overwrite=False)`**: Serialize the learned model, saving it in HDF5 format. The model can then be loaded with `load_model()`. _Currently implemented for nonparametric classes only._ Parameters:
-- `savefile`: The file to save to. If it does not end with `'.h5'`, this extension will be tacked on to the end.
+**`<ROMclass>.save_model(savefile, save_basis=True, overwrite=False)`**: Serialize the learned model, saving it in HDF5 format. The model can then be loaded with `load_model()`. _Currently implemented for nonparametric classes only._ Parameters:
+- `savefile`: File to save to. If it does not end with `'.h5'`, this extension will be tacked on to the end.
 - `savebasis`: If `True`, save the basis `Vr` as well as the reduced operators. If `False`, only save reduced operators.
 - `overwrite`: If `True` and the specified file already exists, overwrite the file. If `False` and the specified file already exists, raise an error.
 
@@ -182,22 +182,22 @@ That is, given snapshot data, a basis, and a form for a reduced model, it comput
 
 **`InferredContinuousROM.fit(Vr, X, Xdot, U=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
-    - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected (for example, a POD basis matrix; see [`pre.pod_basis()`](#preprocessing-tools)). Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrix `X`. If given as `None`, `X` is assumed to be the projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X** and `Xdot` is assumed to be the projected time derivative matrix.
+    - `Vr`: _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected (for example, a POD basis matrix; see [`pre.pod_basis()`](#preprocessing-tools)). Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrix `X`. If given as `None`, `X` is assumed to be the projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X** and `Xdot` is assumed to be the projected time derivative matrix.
     - `X`: An _n_ x _k_ snapshot matrix of solutions to the full-order model, or the _r_ x _k_ projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**. Each column is one snapshot.
-    - `Xdot`: The _n_ x _k_ snapshot time derivative matrix for the full-order model, or the _r_ x _k_ projected snapshot time derivative matrix. Each column is the time derivative d**x**/dt for the corresponding column of `X`. See the [`pre`](#preprocessing-tools) submodule for some simple derivative approximation tools.
-    - `U`: The _m_ x _k_ input matrix (or a _k_-vector if _m_ = 1). Each column is the input vector for the corresponding column of `X`. Only required when `'B'` is in `modelform`.
+    - `Xdot`: _n_ x _k_ snapshot time derivative matrix for the full-order model, or the _r_ x _k_ projected snapshot time derivative matrix. Each column is the time derivative d**x**/dt for the corresponding column of `X`. See the [`pre`](#preprocessing-tools) submodule for some simple derivative approximation tools.
+    - `U`: _m_ x _k_ input matrix (or a _k_-vector if _m_ = 1). Each column is the input vector for the corresponding column of `X`. Only required when `'B'` is in `modelform`.
     - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
 - **Returns**
-    - The trained `InferredContinuousROM` object.
+    - Trained `InferredContinuousROM` object.
 
 **`InferredContinuousROM.predict(x0, t, u=None, **options)`**: Simulate the learned reduced-order model with [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Parameters**
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
-    - `t`: The time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
-    - `u`: The input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
+    - `t`: Time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
+    - `u`: Input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
     - Other keyword arguments for [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Returns**
-    - `X_ROM`: The _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`, or, if `Vr=None` in `fit()`, the _r_ x _n_<sub>_t_</sub> solution in the reduced-order space. Each column is one snapshot of the solution.
+    - `X_ROM`: _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`, or, if `Vr=None` in `fit()`, the _r_ x _n_<sub>_t_</sub> solution in the reduced-order space. Each column is one snapshot of the solution.
 
 
 ### InferredDiscreteROM
@@ -210,20 +210,20 @@ via Operator Inference.
 
 **`InferredDiscreteROM.fit(Vr, X, U=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
-    - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrix `X`. If given as `None`, `X` is assumed to be the projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**.
-    - `X`: An _n_ x _k_ snapshot matrix of solutions to the full-order model, or the _r_ x _k_ projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**. Each column is one snapshot.
-    - `U`: The _m_ x _k-1_ input matrix (or a (_k_-1)-vector if _m_ = 1). Each column is the input for the corresponding column of `X`. Only required when `'B'` is in `modelform`.
+    - `Vr`: _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrix `X`. If given as `None`, `X` is assumed to be the projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**.
+    - `X`: _n_ x _k_ snapshot matrix of solutions to the full-order model, or the _r_ x _k_ projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**. Each column is one snapshot.
+    - `U`: _m_ x _k-1_ input matrix (or a (_k_-1)-vector if _m_ = 1). Each column is the input for the corresponding column of `X`. Only required when `'B'` is in `modelform`.
     - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
 - **Returns**
-    - The trained `InferredDiscreteROM` object.
+    - Trained `InferredDiscreteROM` object.
 
 **`InferredDiscreteROM.predict(x0, niters, U=None)`**: Step forward the learned ROM `niters` steps.
 - **Parameters**
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
-    - `niters`: The number of times to step the system forward.
-    - `U`: The inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
+    - `niters`: Number of times to step the system forward.
+    - `U`: Inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
 - **Returns**
-    - `X_ROM`: The _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition; or, if `Vr=None` in `fit()`, the _r_ x `niters` solution in the reduced-order space. Each column is one iteration of the solution.
+    - `X_ROM`: _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition; or, if `Vr=None` in `fit()`, the _r_ x `niters` solution in the reduced-order space. Each column is one iteration of the solution.
 
 
 ### InterpolatedInferredContinuousROM
@@ -237,23 +237,23 @@ The strategy is to take snapshot data for several parameter samples and a global
 **`InterpolatedInferredContinuousROM.fit(Vr, µs, Xs, Xdots, Us=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
     - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub> and `Xdots` is assumed to be the list of projected time derivative matrices.
-    - `µs`: The _s_ parameter values corresponding to the snapshot sets.
+    - `µs`: _s_ parameter values corresponding to the snapshot sets.
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Xdots`: List of _s_ snapshot time derivative matrices, each _n_ x _k_ (full-order velocities) or _r_ x _k_ (projected velocities).  The _i_th array `Xdots[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Xdots[i][:,j]`, is the time derivative d**x**/dt for the corresponding snapshot column `Xs[i][:,j]`.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
     - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
 - **Returns**
-    - The trained `InterpolatedInferredContinuousROM` object.
+    - Trained `InterpolatedInferredContinuousROM` object.
 
 **`InterpolatedInferredContinuousROM.predict(µ, x0, t, u=None, **options)`**: Simulate the learned reduced-order model with [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Parameters**
-    - `µ`: The parameter value at which to simulate the ROM.
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
-    - `t`: The time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
-    - `u`: The input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
+    - `µ`: Parameter value at which to simulate the ROM.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
+    - `t`: Time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
+    - `u`: Input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
     - Other keyword arguments for [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Returns**
-    - `X_ROM`: The _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`, or, if `Vr=None` in `fit()`, the _r_ x _n_<sub>_t_</sub> solution in the reduced-order space. Each column is one snapshot of the solution.
+    - `X_ROM`: _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`, or, if `Vr=None` in `fit()`, the _r_ x _n_<sub>_t_</sub> solution in the reduced-order space. Each column is one snapshot of the solution.
 
 
 ### InterpolatedInferredDiscreteROM
@@ -267,21 +267,21 @@ The strategy is to take snapshot data for several parameter samples and a global
 **`InterpolatedInferredDiscreteROM.fit(Vr, µs, Xs, Us=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
     - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub>.
-    - `µs`: The _s_ parameter values corresponding to the snapshot sets.
+    - `µs`: _s_ parameter values corresponding to the snapshot sets.
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
     - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
 - **Returns**
-    - The trained `InterpolatedInferredDiscreteROM` object.
+    - Trained `InterpolatedInferredDiscreteROM` object.
 
 **`InterpolatedInferredDiscreteROM.predict(µ, x0, niters, U=None)`**: Step forward the learned ROM `niters` steps.
 - **Parameters**
-    - `µ`: The parameter value at which to simulate the ROM.
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
-    - `niters`: The number of times to step the system forward.
-    - `U`: The inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
+    - `µ`: Parameter value at which to simulate the ROM.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector). If `Vr=None` in `fit()`, this must be the projected initial state **V**<sub>_r_</sub><sup>T</sup>**x**<sub>0</sub>.
+    - `niters`: Number of times to step the system forward.
+    - `U`: Inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
 - **Returns**
-    - `X_ROM`: The _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition; or, if `Vr=None` in `fit()`, the _r_ x _n_<sub>_t_</sub> solution in the reduced-order space. Each column is one iteration of the solution.
+    - `X_ROM`: _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition; or, if `Vr=None` in `fit()`, the _r_ x _n_<sub>_t_</sub> solution in the reduced-order space. Each column is one iteration of the solution.
 
 
 ### AffineInferredContinuousROM
@@ -297,24 +297,24 @@ where the operators that define **f** may only depend affinely on the parameter,
 **`AffineInferredContinuousROM.fit(Vr, µs, affines, Xs, Xdots, Us=None, P=0)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**
     - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub> and `Xdots` is assumed to be the list of projected time derivative matrices.
-    - `µs`: The _s_ parameter values corresponding to the snapshot sets.
+    - `µs`: _s_ parameter values corresponding to the snapshot sets.
     - `affines` A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Xdots`: List of _s_ snapshot time derivative matrices, each _n_ x _k_ (full-order velocities) or _r_ x _k_ (projected velocities).  The _i_th array `Xdots[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Xdots[i][:,j]`, is the time derivative d**x**/dt for the corresponding snapshot column `Xs[i][:,j]`.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
     - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
 - **Returns**:
-    - The trained `AffineInferredContinuousROM` object.
+    - Trained `AffineInferredContinuousROM` object.
 
 **`AffineInferredContinuousROM.predict(µ, x0, t, u=None, **options)`**: Simulate the learned reduced-order model at the given parameter value with [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Parameters**
-    - `µ`: The parameter value at which to simulate the model.
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
-    - `t`: The time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
-    - `u`: The input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
+    - `µ`: Parameter value at which to simulate the model.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `t`: Time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
+    - `u`: Input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
     - Other keyword arguments for [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Returns**
-    - `X_ROM`: The _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`. Each column is one snapshot of the solution.
+    - `X_ROM`: _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`. Each column is one snapshot of the solution.
 
 
 ### AffineInferredDiscreteROM
@@ -330,22 +330,22 @@ where the operators that define **f** may only depend affinely on the parameter,
 **`AffineInferredDiscreteROM.fit(Vr, µs, affines, Xs, Us, P)`**: Compute the operators of the reduced-order model via Operator Inference.
 - **Parameters**:
     - `Vr`: The (global) _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrices `Xs`. If given as `None`, `Xs` is assumed to be the list of the projected snapshot matrices **V**<sub>_r_</sub><sup>T</sup>**X**<sub>_i_</sub>.
-    - `µs`: The _s_ parameter values corresponding to the snapshot sets.
+    - `µs`: _s_ parameter values corresponding to the snapshot sets.
     - `affines` A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
     - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
 - **Returns**:
-    - The trained `AffineInferredDiscreteROM` object.
+    - Trained `AffineInferredDiscreteROM` object.
 
 **`AffineInferredDiscreteROM.predict(µ, x0, niters, U=None)`**: Step forward the learned ROM `niters` steps at the given parameter value.
 - **Parameters**
-    - `µ`: The parameter value at which to simulate the model.
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
-    - `niters`: The number of times to step the system forward.
-    - `U`: The inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
+    - `µ`: Parameter value at which to simulate the model.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `niters`: Number of times to step the system forward.
+    - `U`: Inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
 - **Returns**
-    - `X_ROM`: The _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition. Each column is one iteration of the solution.
+    - `X_ROM`: _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition. Each column is one iteration of the solution.
 
 
 ### IntrusiveContinuousROM
@@ -363,19 +363,19 @@ The class requires the actual full-order operators (**c**, **A**, **H**, **G**, 
 
 **`IntrusiveContinuousROM.fit(Vr, operators)`**: Compute the operators of the reduced-order model by projecting the operators of the full-order model.
 - **Parameters**
-    - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
+    - `Vr`: _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
     - `operators`: A dictionary mapping labels to the full-order operators that define **f**. The operators are indexed by the entries of `modelform`; for example, if `modelform="cHB"`, then `operators={'c':c, 'H':H, 'B':B}`.
 - **Returns**
-    - The trained `IntrusiveContinuousROM` object.
+    - Trained `IntrusiveContinuousROM` object.
 
 **`IntrusiveContinuousROM.predict(x0, t, u=None, **options)`**: Simulate the learned reduced-order model with [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Parameters**
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
-    - `t`: The time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
-    - `u`: The input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `t`: Time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
+    - `u`: Input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
     - Other keyword arguments for [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Returns**
-    - `X_ROM`: The _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`. Each column is one snapshot of the solution.
+    - `X_ROM`: _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`. Each column is one snapshot of the solution.
 
 
 ### IntrusiveDiscreteROM
@@ -392,18 +392,18 @@ The class requires the actual full-order operators (**c**, **A**, **H**, **G**, 
 
 **`IntrusiveDiscreteROM.fit(Vr, operators)`**: Compute the operators of the reduced-order model by projecting the operators of the full-order model.
 - **Parameters**
-    - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
+    - `Vr`: _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
     - `operators`: A dictionary mapping labels to the full-order operators that define **f**. The operators are indexed by the entries of `modelform`; for example, if `modelform="cHB"`, then `operators={'c':c, 'H':H, 'B':B}`.
 - **Returns**
-    - The trained `IntrusiveDiscreteROM` object.
+    - Trained `IntrusiveDiscreteROM` object.
 
 **`IntrusiveDiscreteROM.predict(x0, niters, U=None)`**: Step forward the learned ROM `niters` steps.
 - **Parameters**
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
-    - `niters`: The number of times to step the system forward.
-    - `U`: The inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `niters`: Number of times to step the system forward.
+    - `U`: Inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
 - **Returns**
-    - `X_ROM`: The _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition. Each column is one iteration of the solution.
+    - `X_ROM`: _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition. Each column is one iteration of the solution.
 
 
 ### AffineIntrusiveContinuousROM
@@ -424,21 +424,21 @@ The class requires the actual full-order operators (**c**, **A**, **H**, and/or 
 
 **`AffineIntrusiveContinuousROM.fit(Vr, affines, operators)`**: Compute the operators of the reduced-order model by projecting the operators of the full-order model.
 - **Parameters**
-    - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
+    - `Vr`: _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
     - `affines` A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
     - `operators`: A dictionary mapping labels to the full-order operators that define **f**. The keys are entries of `modelform`. Terms with affine structure should be given as a list of the component matrices. For example, suppose `modelform="cA"`. If **A** has the affine structure **A**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**A**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**A**<sub>2</sub>, then `'A' -> [A1, A2]`. If **c** does not vary with the parameter, then `'c' -> c`, the complete full-order order.
 - **Returns**:
-    - The trained `AffineIntrusiveContinuousROM` object.
+    - Trained `AffineIntrusiveContinuousROM` object.
 
 **`AffineIntrusiveContinuousROM.predict(µ, x0, t, u=None, **options)`**: Simulate the learned reduced-order model at the given parameter value with [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Parameters**
-    - `µ`: The parameter value at which to simulate the model.
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
-    - `t`: The time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
-    - `u`: The input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
+    - `µ`: Parameter value at which to simulate the model.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `t`: Time domain, an _n_<sub>_t_</sub>-vector, over which to integrate the reduced-order model.
+    - `u`: Input as a function of time, that is, a function mapping a `float` to an _m_-vector (or to a scalar if _m_ = 1). Alternatively, the _m_ x _n_<sub>_t_</sub> matrix (or _n_<sub>_t_</sub>-vector if _m_ = 1) where column _j_ is the input vector corresponding to time `t[j]`. In this case, **u**(_t_) is approximated by a cubic spline interpolating the given inputs. This argument is only required if `'B'` is in `modelform`.
     - Other keyword arguments for [`scipy.integrate.solve_ivp()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html).
 - **Returns**
-    - `X_ROM`: The _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`. Each column is one snapshot of the solution.
+    - `X_ROM`: _n_ x _n_<sub>_t_</sub> matrix of approximate solution to the full-order system over `t`. Each column is one snapshot of the solution.
 
 
 ### AffineIntrusiveDiscreteROM
@@ -459,21 +459,123 @@ The class requires the actual full-order operators (**c**, **A**, **H**, and/or 
 
 **`AffineIntrusiveDiscreteROM.fit(Vr, affines, operators)`**: Compute the operators of the reduced-order model by projecting the operators of the full-order model.
 - **Parameters**
-    - `Vr`: The _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
+    - `Vr`: _n_ x _r_ basis for the linear reduced space on which the full-order operators will be projected.
     - `affines` A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
     - `operators`: A dictionary mapping labels to the full-order operators that define **f**. The keys are entries of `modelform`. Terms with affine structure should be given as a list of the component matrices. For example, suppose `modelform="cA"`. If **A** has the affine structure **A**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**A**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**A**<sub>2</sub>, then `'A' -> [A1, A2]`. If **c** does not vary with the parameter, then `'c' -> c`, the complete full-order order.
 - **Returns**:
-    - The trained `AffineIntrusiveDiscreteROM` object.
+    - Trained `AffineIntrusiveDiscreteROM` object.
 
 **`AffineIntrusiveDiscreteROM.predict(µ, x0, niters, U=None)`**: Step forward the learned ROM `niters` steps at the given parameter value.
 - **Parameters**
-    - `µ`: The parameter value at which to simulate the model.
-    - `x0`: The initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
-    - `niters`: The number of times to step the system forward.
-    - `U`: The inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
+    - `µ`: Parameter value at which to simulate the model.
+    - `x0`: Initial state vector, either full order (_n_-vector) or projected to reduced order (_r_-vector).
+    - `niters`: Number of times to step the system forward.
+    - `U`: Inputs for the next `niters`-1 time steps, as an _m_ x `niters`-1 matrix (or an (`niters`-1)-vector if _m_ = 1). This argument is only required if `'B'` is in `modelform`.
 - **Returns**
-    - `X_ROM`: The _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition. Each column is one iteration of the solution.
+    - `X_ROM`: _n_ x `niters` matrix of approximate solutions to the full-order system, including the initial condition. Each column is one iteration of the solution.
 
+
+## Least-squares Solvers
+
+The `lstsq` module defines classes to handle the solution of the actual Operator Inference least-squares problems.
+Each class has `fit(A, B)`and `predict(𝚪)` methods, where the arguments **A**, **B** = [**b**<sub>_1_</sub>, ..., **b**<sub>_r_</sub>], and **𝚪** correspond to the problem
+
+<p align="center"><img src="./img/documentation/eq44.svg"></p>
+
+which is the Frobenius-norm least-squares problem decoupled by columns.
+See [**Operator-Inference**](./Operator-Inference) for additional mathematical explanation.
+
+### lstsq.SolverL2
+
+Solve (LS) with _L_<sub>2</sub> regularization, meaning **𝚪**<sub>_j_</sub> = _λ_ ≥ 0 for _j = 1,...,r_.
+Setting _λ_ = 0 is equivalent to ordinary, non-regularized least squares.
+The solution is obtained via the SVD of **A**:
+
+<p align="center"><img src="./img/documentation/eq45.svg"></p>
+
+**lstsq.SolverL2.fit(A, b)**: Take the SVD of **A** in preparation to solve (LS).
+- **Parameters**
+    - `A`: _k_ x _d_ data matrix.
+    - `b`: _k_-vector (_r_ = 1) or _k_ x _r_ right-hand-side matrix.
+- **Returns**
+    - Initialized `lstsq.SolverL2` object.
+
+**lstsq.SolverL2.predict(λ)**: Solve (LS) with regularization parameter _λ_.
+- **Parameters**
+    - `λ`: Regularization parameter.
+- **Returns**
+    - `x`: _d_-vector or _d_ x _r_ matrix of least-squares solution (depending on the dimensions of `b`).
+
+### lstsq.SolverL2Decoupled
+
+Solve (LS) with a different _L_<sub>2</sub> regularization for each column of **B**, i.e., **𝚪**<sub>_j_</sub> = _λ_<sub>_j_</sub> ≥ 0.
+The solution is obtained via the SVD of **A**:
+
+<p align="center"><img src="./img/documentation/eq46.svg"></p>
+
+**lstsq.SolverL2Decoupled.fit()**: Take the SVD of **A** in preparation to solve (LS).
+- **Parameters**
+    - `A`: _k_ x _d_ data matrix.
+    - `B`: _k_ x _r_ right-hand-side matrix.
+- **Returns**
+    - Initialized `lstsq.SolverL2Decoupled` object.
+
+**lstsq.SolverL2Decoupled.predict(λs)**: Solve (LS) with parameters `λs` = [_λ_<sub>_1_</sub>, ..., _λ_<sub>_r_</sub>].
+- **Parameters**
+    - `λs`: _r_ non-negative regularization parameters.
+- **Returns**
+    - `X`: _d_ x _r_ matrix of least-squares solutions.
+
+### lstsq.SolverTikhonov
+
+Solve (LS) with a given matrix **𝚪**, using the same **𝚪** for each _j_: **𝚪**<sub>_j_</sub> = **𝚪** for _j = 1, ..., r_.
+The solution is obtained by solving the modified normal equations (**A**<sup>T</sup>**A** + **𝚪**<sup>T</sup>**𝚪**)**x**<sub>_j_</sub> = **A**<sup>T</sup>**b**<sub>_j_</sub>.
+
+**lstsq.SolverTikhonov.fit(A, b)**: Compute **A**<sup>T</sup>**A** and **A**<sup>T</sup>**b** in preparation to solve (LS).
+- **Parameters**
+    - `A`: _k_ x _d_ data matrix.
+    - `b`: _k_-vector (_r_ = 1) or _k_ x _r_ right-hand-side matrix.
+- **Returns**
+    - Initialized `lstsq.SolverTikhonov` object.
+
+**lstsq.SolverTikhonov.predict(P)**:
+- **Parameters**
+    - `P`: _d_ x _d_ regularization matrix **𝚪** OR a _d_-vector, in which case **𝚪** is interpreted as `diag(P)`.
+- **Returns**
+    - `x`: _d_-vector or _d_ x _r_ matrix of least-squares solution (depending on the dimensions of `b`).
+
+### lstsq.SolverTikhonovDecoupled
+
+Solve (LS) with given matrices **𝚪**<sub>_j_</sub>, _j = 1, ..., r_, by solving the modified normal equations (**A**<sup>T</sup>**A** + **𝚪**<sub>_j_</sub><sup>T</sup>**𝚪**<sub>_j_</sub>)**x**<sub>_j_</sub> = **A**<sup>T</sup>**b**<sub>_j_</sub>
+
+**lstsq.SolverTikhonovDecoupled.fit(A, B)**:
+- **Parameters**
+    - `A`: _k_ x _d_ data matrix.
+    - `B`: _k_ x _r_ right-hand-side matrix.
+- **Returns**
+    - Initialized `lstsq.SolverTikhonovDecoupled` object.
+
+**lstsq.SolverTikhonovDecoupled.predict(Ps)**:
+- **Parameters**
+    - `Ps`: sequence of _r_ (_d_ x _d_) regularization matrices **𝚪**<sub>_1_</sub>, ..., **𝚪**<sub>_r_</sub>, OR sequence of _r_ _d_-vectors, in which case **𝚪**<sub>_j_</sub> is interpreted as `diag(P[j])`.
+- **Returns**
+    - `X`: _d_ x _r_ matrix of least-squares solutions.
+
+The following helper functions interface with the least-squares solver classes.
+
+**`lstsq.lstsq_size(modelform, r, m=0, affines=None)`**: Calculate the number of columns of the operator matrix **O** in the Operator Inference least squares problem (called _d(r,m)_ in [**Operator-Inference**](./Operator-Inference)).
+Useful for determining the dimensions of the regularization matrix **𝚪**.
+- **Parameters**
+    - `modelform`: the structure of the [desired model](#constructor).
+    - `r`: Dimension of the reduced order model.
+    - `m`: Dimension of the inputs of the model. Must be zero unless `'B'` is in `modelform`.
+    - `affines`: A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
+- **Returns**
+    - Number of columns of the unknown matrix in the Operator Inference least squares problem.
+
+**`lstsq.solver(A, b, P=0)`**: Select and initialize an appropriate solver for the (LS), i.e., pick a solver class and call its `fit()` method.
+
+**`lstsq.solve(A, b, P=0)`**: Select, initialize, and execute an appropriate solver for (LS), i.e., pick a solver class and call its `fit()` _and_ `predict()` methods.
 
 ## Preprocessing Tools
 
@@ -539,49 +641,16 @@ The `t` argument can be omitted if _p_ is infinity (`p = np.inf`).
 
 ## Utility Functions
 
-These functions are helper routines that are used internally for `fit()` or `predict()` methods.
-See [**Operator-Inference**](./Operator-Inference) for additional mathematical explanation.
-
-**`utils.get_least_squares_size(modelform, r, m=0, affines=None)`**: Calculate the number of columns of the operator matrix **O** in the Operator Inference least squares problem (called _d(r,m)_ in [**Operator-Inference**](./Operator-Inference)).
-Useful for determining the dimensions of the regularization matrix **𝚪** (see `utils.lstsq_reg()`).
-- **Parameters**
-    - `modelform`: the structure of the [desired model](#constructor).
-    - `r`: The dimension of the reduced order model.
-    - `m`: The dimension of the inputs of the model. Must be zero unless `'B'` is in `modelform`.
-    - `affines`: A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
-- **Returns**
-    - The number of columns of the unknown matrix in the Operator Inference least squares problem.
-
-**`utils.lstsq_reg(A, b, P=0)`**: Solve the Tikhonov-regularized ordinary least-squares problem
-<p align="center"><img src="./img/documentation/eq44.svg"></p>
-
-  via [`scipy.linalg.lstsq()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html).
-The default behavior calls the divide-and-conquer LAPACK routine DGELSD to compute the SVD of **A**<sup>T</sup>**A** + **𝚪**<sup>T</sup>**𝚪**.
-- **Parameters**
-    - `A`: The data matrix. In the context of Operator Inference, this is the data matrix _D_ of projected snapshot data.
-    - `b`: The right-hand side vector. If `b` is a matrix, solve the least squares problem for each column of `b`. In the context of Operator Inference, this is the right-hand side matrix **R** of projected time derivative data.
-    - `P`: Tikhonov regularization factor. There are three options:
-        - If `P` is a scalar, use the identity matrix times that scalar for the regularization matrix **𝚪**.
-        - If `P` is a single matrix, use that matrix for **𝚪** in the problem described above.
-        - If `P` is a list of scalars or matrices, use entry _j_ as the regularization factor for column _j_ of `b`.
-- **Returns** (see [`scipy.linalg.lstsq()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html) for more details)
-    - The least squares solution. In the context of Operator Inference, this is operator matrix **O**<sup>T</sup>.
-    - The residual of the regularized least squares problem.
-    - The effective rank of `A`.
-    - The singular values of `A`.
-
-Note that **𝚪** must match the size of the unknown vector **x**.
-For Operator Inference, this means **𝚪** is _d_ x _d_ where the data matrix **D** is _k_ x _d_ and the unknown operator matrix **O**<sup>T</sup> is _d_ x _r_.
-To calculate _d = d(r,m)_ for a specific model, use `utils.get_least_squares_size()`.
+These functions are helper routines for matricized higher-order tensor operations.
 
 **`utils.kron2c(x)`**: Compute the compact, quadratic, column-wise (Khatri-Rao) Kronecker product of `x` with itself.
 
 **`utils.kron3c(x)`**: Compute the compact, cubic, column-wise (Khatri-Rao) Kronecker product of `x` with itself three times.
 
-**`utils.compress_H(H)`**: Convert the full _r_ x _r_<sup>2</sup> matricized quadratic operator `H` to the compact _r_ x (_r_(_r_+1)/2) matricized quadratic operator `Hc`.
+**`utils.compress_H(H)`**: Convert the full _r_ x _r_<sup>2</sup> matricized quadratic operator `H` to its compact _r_ x (_r_(_r_+1)/2) form.
 
-**`utils.expand_Hc(Hc)`**: Convert the compact _r_ x (_r_(_r_+1)/2) matricized quadratic operator `Hc` to the full, symmetric, _r_ x _r_<sup>2</sup> matricized quadratic operator `H`.
+**`utils.expand_H(H)`**: Convert the compact _r_ x (_r_(_r_+1)/2) matricized quadratic operator `H` to the full, symmetric, _r_ x _r_<sup>2</sup> form.
 
-**`utils.compress_G(G)`**: Convert the full _r_ x _r_<sup>3</sup> matricized cubic operator `G` to the compact _r_ x (_r_(_r_+1)(_r_+2)/6) matricized cubic operator `Gc`.
+**`utils.compress_G(G)`**: Convert the full _r_ x _r_<sup>3</sup> matricized cubic operator `G` to its compact _r_ x (_r_(_r_+1)(_r_+2)/6) form.
 
-**`utils.expand_Gc(Gc)`**: Convert the compact _r_ x (_r_(_r_+1)(_r_+2)/6) matricized cubic operator `Gc` to the full, symmetric, _r_ x _r_<sup>3</sup> matricized cubic operator `G`.
+**`utils.expand_G(G)`**: Convert the compact _r_ x (_r_(_r_+1)(_r_+2)/6) matricized cubic operator `G` to the full, symmetric, _r_ x _r_<sup>3</sup> form.

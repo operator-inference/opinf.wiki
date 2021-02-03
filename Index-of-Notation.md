@@ -63,11 +63,9 @@ In the code, a low-dimensional quantity ends with an underscore, so that the mod
 | <img src="./img/notation/eq52.svg"> | `A` | <img src="./img/notation/eq53.svg"> | Full-order linear state matrix |
 | <img src="./img/notation/eq54.svg"> | `A_` | <img src="./img/notation/eq55.svg"> | Reduced-order linear state matrix |
 | <img src="./img/notation/eq56.svg"> | `H` | <img src="./img/notation/eq57.svg"> | Full-order matricized quadratic state tensor |
-| <img src="./img/notation/eq58.svg"> | `H_` | <img src="./img/notation/eq59.svg"> | Reduced-order matricized quadratic state tensor |
-| <img src="./img/notation/eq60.svg"> | `Hc_` | <img src="./img/notation/eq61.svg"> | Compact reduced-order matricized quadratic state tensor |
+| <img src="./img/notation/eq58.svg"> | `H_` | <img src="./img/notation/eq61.svg"> | Compact reduced-order matricized quadratic state tensor |
 | <img src="./img/notation/eq62.svg"> | `G` | <img src="./img/notation/eq63.svg"> | Full-order matricized quadratic state tensor |
-| <img src="./img/notation/eq64.svg"> | `G_` | <img src="./img/notation/eq65.svg"> | Reduced-order matricized quadratic state tensor |
-| <img src="./img/notation/eq66.svg"> | `Gc_` | <img src="./img/notation/eq67.svg"> | Compact reduced-order matricized quadratic state tensor |
+| <img src="./img/notation/eq64.svg"> | `G_` | <img src="./img/notation/eq67.svg"> | Compact reduced-order matricized quadratic state tensor |
 | <img src="./img/notation/eq68.svg"> | `B` | <img src="./img/notation/eq69.svg"> | Full-order input matrix |
 | <img src="./img/notation/eq70.svg"> | `B_` | <img src="./img/notation/eq71.svg"> | Reduced-order input matrix |
 
