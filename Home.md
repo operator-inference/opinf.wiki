@@ -1,4 +1,4 @@
-Welcome to the rom-operator-inference-Python3 wiki!
+Welcome to the `rom_operator_inference` wiki!
 This is the table of contents.
 
 - [**Operator Inference**](./Operator-Inference): a brief mathematical summary of Operator Inference and some of its extensions.
