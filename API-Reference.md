@@ -186,7 +186,7 @@ That is, given snapshot data, a basis, and a form for a reduced model, it comput
     - `X`: An _n_ x _k_ snapshot matrix of solutions to the full-order model, or the _r_ x _k_ projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**. Each column is one snapshot.
     - `Xdot`: _n_ x _k_ snapshot time derivative matrix for the full-order model, or the _r_ x _k_ projected snapshot time derivative matrix. Each column is the time derivative d**x**/dt for the corresponding column of `X`. See the [`pre`](#preprocessing-tools) submodule for some simple derivative approximation tools.
     - `U`: _m_ x _k_ input matrix (or a _k_-vector if _m_ = 1). Each column is the input vector for the corresponding column of `X`. Only required when `'B'` is in `modelform`.
-    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+    - `P`: Tikhonov regularization matrix for the least-squares problem; see [`lstsq`](#least-squares-solvers).
 - **Returns**
     - Trained `InferredContinuousROM` object.
 
@@ -213,7 +213,7 @@ via Operator Inference.
     - `Vr`: _n_ x _r_ basis for the linear reduced space on which the full-order model will be projected. Each column is a basis vector. The column space of `Vr` should be a good approximation of the column space of the full-order snapshot matrix `X`. If given as `None`, `X` is assumed to be the projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**.
     - `X`: _n_ x _k_ snapshot matrix of solutions to the full-order model, or the _r_ x _k_ projected snapshot matrix **V**<sub>_r_</sub><sup>T</sup>**X**. Each column is one snapshot.
     - `U`: _m_ x _k-1_ input matrix (or a (_k_-1)-vector if _m_ = 1). Each column is the input for the corresponding column of `X`. Only required when `'B'` is in `modelform`.
-    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+    - `P`: Tikhonov regularization matrix for the least-squares problem; see [`lstsq`](#least-squares-solvers).
 - **Returns**
     - Trained `InferredDiscreteROM` object.
 
@@ -241,7 +241,7 @@ The strategy is to take snapshot data for several parameter samples and a global
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Xdots`: List of _s_ snapshot time derivative matrices, each _n_ x _k_ (full-order velocities) or _r_ x _k_ (projected velocities).  The _i_th array `Xdots[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Xdots[i][:,j]`, is the time derivative d**x**/dt for the corresponding snapshot column `Xs[i][:,j]`.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
-    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+    - `P`: Tikhonov regularization matrix for the least-squares problem; see [`lstsq`](#least-squares-solvers).
 - **Returns**
     - Trained `InterpolatedInferredContinuousROM` object.
 
@@ -270,7 +270,7 @@ The strategy is to take snapshot data for several parameter samples and a global
     - `µs`: _s_ parameter values corresponding to the snapshot sets.
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
-    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+    - `P`: Tikhonov regularization matrix for the least-squares problem; see [`lstsq`](#least-squares-solvers).
 - **Returns**
     - Trained `InterpolatedInferredDiscreteROM` object.
 
@@ -302,7 +302,7 @@ where the operators that define **f** may only depend affinely on the parameter,
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Xdots`: List of _s_ snapshot time derivative matrices, each _n_ x _k_ (full-order velocities) or _r_ x _k_ (projected velocities).  The _i_th array `Xdots[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Xdots[i][:,j]`, is the time derivative d**x**/dt for the corresponding snapshot column `Xs[i][:,j]`.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
-    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+    - `P`: Tikhonov regularization matrix for the least-squares problem; see [`lstsq`](#least-squares-solvers).
 - **Returns**:
     - Trained `AffineInferredContinuousROM` object.
 
@@ -334,7 +334,7 @@ where the operators that define **f** may only depend affinely on the parameter,
     - `affines` A dictionary mapping labels of the operators that depend affinely on the parameter to the list of functions that define that affine dependence. The keys are entries of `modelform`. For example, if the constant term has the affine structure **c**(_**µ**_) = _θ_<sub>1</sub>(_**µ**_)**c**<sub>1</sub> + _θ_<sub>2</sub>(_**µ**_)**c**<sub>2</sub> + _θ_<sub>3</sub>(_**µ**_)**c**<sub>3</sub>, then `'c' -> [θ1, θ2, θ3]`.
     - `Xs`: List of _s_ snapshot matrices, each _n_ x _k_ (full-order solutions) or _r_ x _k_ (projected solutions). The _i_th array `Xs[i]` corresponds to the _i_th parameter, `µs[i]`; each column each of array is one snapshot.
     - `Us`: List of _s_ input matrices, each _m_ x _k_ (or a _k_-vector if _m_=1). The _i_th array `Us[i]` corresponds to the _i_th parameter, `µs[i]`. The _j_th column of the _i_th array, `Us[i][:,j]`, is the input for the corresponding snapshot `Xs[i][:,j]`. Only required when `'B'` is in `modelform`.
-    - `P`: Tikhonov regularization factor for the least-squares problem; see [`utils.lstsq_reg()`](#utility-functions).
+    - `P`: Tikhonov regularization matrix for the least-squares problem; see [`lstsq`](#least-squares-solvers).
 - **Returns**:
     - Trained `AffineInferredDiscreteROM` object.
 
@@ -483,32 +483,35 @@ Each class has `fit(A, B)`and `predict(𝚪)` methods, where the arguments **A**
 <p align="center"><img src="./img/documentation/eq44.svg"></p>
 
 which is the Frobenius-norm least-squares problem decoupled by columns.
+In the context of Operator Inference, **A** is the data matrix **D**, **B** is the projected time derivative matrix **R**<sup>T</sup>, and **𝚪** determines the penalties on the entries of the operator matrix **O**<sup>T</sup>.
 See [**Operator-Inference**](./Operator-Inference) for additional mathematical explanation.
+
+<!-- TODO: cond(), regcond(), misfit(), residual() for each class. -->
 
 ### lstsq.SolverL2
 
-Solve (LS) with _L_<sub>2</sub> regularization, meaning **𝚪**<sub>_j_</sub> = _λ_ ≥ 0 for _j = 1,...,r_.
-Setting _λ_ = 0 is equivalent to ordinary, non-regularized least squares.
+Solve (LS) with _L_<sub>2</sub> regularization, meaning **𝚪**<sub>_j_</sub> = λ**I**, _j = 1,...,r_, for some λ ≥ 0.
+Setting λ = 0 is equivalent to ordinary, non-regularized least squares.
 The solution is obtained via the SVD of **A**:
 
 <p align="center"><img src="./img/documentation/eq45.svg"></p>
 
-**lstsq.SolverL2.fit(A, b)**: Take the SVD of **A** in preparation to solve (LS).
+**lstsq.SolverL2.fit(A, B)**: Take the SVD of **A** in preparation to solve (LS).
 - **Parameters**
     - `A`: _k_ x _d_ data matrix.
-    - `b`: _k_-vector (_r_ = 1) or _k_ x _r_ right-hand-side matrix.
+    - `B`: _k_ x _r_ right-hand-side matrix.
 - **Returns**
     - Initialized `lstsq.SolverL2` object.
 
-**lstsq.SolverL2.predict(λ)**: Solve (LS) with regularization parameter _λ_.
+**lstsq.SolverL2.predict(λ)**: Solve (LS) with regularization hyperparameter λ.
 - **Parameters**
-    - `λ`: Regularization parameter.
+    - `λ`: Scalar, non-negative regularization hyperparameter.
 - **Returns**
-    - `x`: _d_-vector or _d_ x _r_ matrix of least-squares solution (depending on the dimensions of `b`).
+    - `X`: _d_ x _r_ matrix of least-squares solutions.
 
 ### lstsq.SolverL2Decoupled
 
-Solve (LS) with a different _L_<sub>2</sub> regularization for each column of **B**, i.e., **𝚪**<sub>_j_</sub> = _λ_<sub>_j_</sub> ≥ 0.
+Solve (LS) with a different _L_<sub>2</sub> regularization for each column of **B**, i.e., **𝚪**<sub>_j_</sub> = λ<sub>_j_</sub>**I** where λ<sub>_j_</sub> ≥ 0, _j = 1,...,r_.
 The solution is obtained via the SVD of **A**:
 
 <p align="center"><img src="./img/documentation/eq46.svg"></p>
@@ -520,21 +523,22 @@ The solution is obtained via the SVD of **A**:
 - **Returns**
     - Initialized `lstsq.SolverL2Decoupled` object.
 
-**lstsq.SolverL2Decoupled.predict(λs)**: Solve (LS) with parameters `λs` = [_λ_<sub>_1_</sub>, ..., _λ_<sub>_r_</sub>].
+**lstsq.SolverL2Decoupled.predict(λs)**: Solve (LS) with parameters `λs` = [λ<sub>_1_</sub>, ..., λ<sub>_r_</sub>].
 - **Parameters**
-    - `λs`: _r_ non-negative regularization parameters.
+    - `λs`: _r_ non-negative regularization hyperparameters.
 - **Returns**
     - `X`: _d_ x _r_ matrix of least-squares solutions.
 
 ### lstsq.SolverTikhonov
 
 Solve (LS) with a given matrix **𝚪**, using the same **𝚪** for each _j_: **𝚪**<sub>_j_</sub> = **𝚪** for _j = 1, ..., r_.
-The solution is obtained by solving the modified normal equations (**A**<sup>T</sup>**A** + **𝚪**<sup>T</sup>**𝚪**)**x**<sub>_j_</sub> = **A**<sup>T</sup>**b**<sub>_j_</sub>.
+The solution is obtained by solving the modified normal equations (**A**<sup>T</sup>**A** + **𝚪**<sup>T</sup>**𝚪**)**x**<sub>_j_</sub> = **A**<sup>T</sup>**b**<sub>_j_</sub> via [`scipy.linalg.solve()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve.html) with `assume_a="pos"` ([POSV](https://software.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/lapack-routines/lapack-linear-equation-routines/lapack-linear-equation-driver-routines/posv.html) from LAPACK).
+If these equations are highly ill-conditioned, the solver uses [`scipy.linalg.lstsq()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html) ([GELSD](https://software.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/lapack-routines/lapack-least-squares-and-eigenvalue-problem-routines/lapack-least-squares-and-eigenvalue-problem-driver-routines/linear-least-squares-lls-problems-lapack-driver-routines/gelsd.html) from LAPACK) as a backup, which is slightly slower but generally more stable.
 
 **lstsq.SolverTikhonov.fit(A, b)**: Compute **A**<sup>T</sup>**A** and **A**<sup>T</sup>**b** in preparation to solve (LS).
 - **Parameters**
     - `A`: _k_ x _d_ data matrix.
-    - `b`: _k_-vector (_r_ = 1) or _k_ x _r_ right-hand-side matrix.
+    - `B`: _k_ x _r_ right-hand-side matrix.
 - **Returns**
     - Initialized `lstsq.SolverTikhonov` object.
 
@@ -542,11 +546,11 @@ The solution is obtained by solving the modified normal equations (**A**<sup>T</
 - **Parameters**
     - `P`: _d_ x _d_ regularization matrix **𝚪** OR a _d_-vector, in which case **𝚪** is interpreted as `diag(P)`.
 - **Returns**
-    - `x`: _d_-vector or _d_ x _r_ matrix of least-squares solution (depending on the dimensions of `b`).
+    - `X`: _d_ x _r_ matrix of least-squares solutions.
 
 ### lstsq.SolverTikhonovDecoupled
 
-Solve (LS) with given matrices **𝚪**<sub>_j_</sub>, _j = 1, ..., r_, by solving the modified normal equations (**A**<sup>T</sup>**A** + **𝚪**<sub>_j_</sub><sup>T</sup>**𝚪**<sub>_j_</sub>)**x**<sub>_j_</sub> = **A**<sup>T</sup>**b**<sub>_j_</sub>
+Solve (LS) with given matrices **𝚪**<sub>_j_</sub>, _j = 1, ..., r_, by solving the modified normal equations (**A**<sup>T</sup>**A** + **𝚪**<sub>_j_</sub><sup>T</sup>**𝚪**<sub>_j_</sub>)**x**<sub>_j_</sub> = **A**<sup>T</sup>**b**<sub>_j_</sub> ([unless ill conditioned](#lstsqsolvertikhonov)).
 
 **lstsq.SolverTikhonovDecoupled.fit(A, B)**:
 - **Parameters**
