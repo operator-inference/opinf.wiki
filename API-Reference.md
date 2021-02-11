@@ -535,7 +535,7 @@ Solve (LS) with a given matrix **𝚪**, using the same **𝚪** for each _j_: *
 The solution is obtained by solving the modified normal equations (**A**<sup>T</sup>**A** + **𝚪**<sup>T</sup>**𝚪**)**x**<sub>_j_</sub> = **A**<sup>T</sup>**b**<sub>_j_</sub> via [`scipy.linalg.solve()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve.html) with `assume_a="pos"` ([POSV](https://software.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/lapack-routines/lapack-linear-equation-routines/lapack-linear-equation-driver-routines/posv.html) from LAPACK).
 If these equations are highly ill-conditioned, the solver uses [`scipy.linalg.lstsq()`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.lstsq.html) ([GELSD](https://software.intel.com/content/www/us/en/develop/documentation/onemkl-developer-reference-c/top/lapack-routines/lapack-least-squares-and-eigenvalue-problem-routines/lapack-least-squares-and-eigenvalue-problem-driver-routines/linear-least-squares-lls-problems-lapack-driver-routines/gelsd.html) from LAPACK) as a backup, which is slightly slower but generally more stable.
 
-**lstsq.SolverTikhonov.fit(A, b)**: Compute **A**<sup>T</sup>**A** and **A**<sup>T</sup>**b** in preparation to solve (LS).
+**lstsq.SolverTikhonov.fit(A, B)**: Compute **A**<sup>T</sup>**A** and **A**<sup>T</sup>**B** in preparation to solve (LS).
 - **Parameters**
     - `A`: _k_ x _d_ data matrix.
     - `B`: _k_ x _r_ right-hand-side matrix.
