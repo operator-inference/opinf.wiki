@@ -1,1 +1,1 @@
-Research publications that use Operator Inference.
+This page is a list of research publications that use Operator Inference.
