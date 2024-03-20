@@ -1,5 +1,3 @@
-This page is a list of research publications that use Operator Inference.
-
 ## Operator Inference methodologies
 
 - \[1\] [Peherstorfer, B.](https://scholar.google.com/citations?user=C81WhlkAAAAJ) and [Willcox, K.](https://kiwi.oden.utexas.edu/),
