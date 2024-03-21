@@ -84,4 +84,18 @@ arXiv:2007.14079.
   year    = {2020}
 }</pre></details>
 
+- \[2\] [Benner, P.](https://scholar.google.com/citations?user=6zcRrC4AAAAJ), [Goyal, P.](https://scholar.google.com/citations?user=9rEfaRwAAAAJ), [Heiland, J.](https://scholar.google.com/citations?user=wkHSeoYAAAAJ), and [Duff, I. P.](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en),
+[**Operator inference and physics-informed learning of low-dimensional models for incompressible flows**](https://etna.ricam.oeaw.ac.at/vol.56.2022/pp28-51.dir/pp28-51.pdf).
+arXiv:2007.14079.
+([Download](https://etna.ricam.oeaw.ac.at/vol.56.2022/pp28-51.dir/pp28-51.pdf))<details><summary>BibTeX</summary><pre>
+@article{etna_vol56_pp28-51,
+  author  = {Peter Benner and Pawan Goyal and Jan Heiland and Igor Pontes Duff},
+  title   = {Operator inference and physics-informed learning of low-dimensional models for incompressible flows},
+  journal = {Electron. Trans. Numer. Anal.},
+  volume  = {56},
+  year    = {2022},
+  pages   = {28--51},
+  doi     = {10.1553/etna_vol56s28},
+}</pre></details>
+
 ## Other
