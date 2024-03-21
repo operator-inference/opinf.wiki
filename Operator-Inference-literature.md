@@ -40,15 +40,18 @@ arXiv:2008.02862.
 }</pre></details>
 
 - \[4\] [Benner, P.](https://scholar.google.com/citations?user=6zcRrC4AAAAJ), [Goyal, P.](https://scholar.google.com/citations?user=9rEfaRwAAAAJ), [Kramer, B.](http://kramer.ucsd.edu/), [Peherstorfer, B.](https://scholar.google.com/citations?user=C81WhlkAAAAJ), and [Willcox, K.](https://kiwi.oden.utexas.edu/),
-[**Operator inference for non-intrusive model reduction of systems with non-polynomial nonlinear terms**](https://arxiv.org/abs/2002.09726).
-arXiv:2002.09726. Also Oden Institute Report 20-04.
-([Download](https://kiwi.oden.utexas.edu/papers/Non-intrusive-nonlinear-model-reduction-Benner-Goyal-Kramer-Peherstorfer-Willcox.pdf))<details><summary>BibTeX</summary><pre>
-@article{BGKPW2020OpInfNonPoly,
-  title   = {Operator inference for non-intrusive model reduction of systems with non-polynomial nonlinear terms},
-  author  = {Benner, P. and Goyal, P. and Kramer, B. and Peherstorfer, B. and Willcox, K.},
-  journal = {arXiv preprint arXiv:2002.09726},
-  year    = {2020}
-}</pre></details>
+[**Operator inference for non-intrusive model reduction of systems with non-polynomial nonlinear terms**](https://doi.org/10.1016/j.cma.2020.113433).
+Computer Methods in Applied Mechanics and Engineering, volume 372, 2020. 
+([Download](https://doi.org/10.1016/j.cma.2020.113433))<details><summary>BibTeX</summary><pre>
+@article{BENNER2020113433,
+title = {Operator inference for non-intrusive model reduction of systems with non-polynomial nonlinear terms},
+journal = {Computer Methods in Applied Mechanics and Engineering},
+volume = {372},
+pages = {113433},
+year = {2020},
+author = {Peter Benner and Pawan Goyal and Boris Kramer and Benjamin Peherstorfer and Karen Willcox}
+}
+</pre></details>
 
 ## Operator Inference theory
 
