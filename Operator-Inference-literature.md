@@ -174,7 +174,7 @@ year= {2023},
 
 
 - [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
- [**Sampling low-dimensional markovian dynamics for preasymptotically recovering reduced models from data with operator inference**](https://doi.org/10.1137/19M1292448)  
+ [**Sampling low-dimensional Markovian dynamics for preasymptotically recovering reduced models from data with operator inference**](https://doi.org/10.1137/19M1292448)  
  SIAM Journal on Scientific Computing, 2020 <details><summary>BibTeX</summary><pre>@article{Peherstorfer2020a,
 author= {Benjamin Peherstorfer},
 issn= {1064-8275},
@@ -182,7 +182,7 @@ issue= {5},
 journal= {SIAM Journal on Scientific Computing},
 pages= {A3489-A3515},
 publisher= {SIAM},
-title= {Sampling low-dimensional markovian dynamics for preasymptotically recovering reduced models from data with operator inference},
+title= {Sampling low-dimensional Markovian dynamics for preasymptotically recovering reduced models from data with operator inference},
 volume= {42},
 year= {2020},
 }</pre></details>
