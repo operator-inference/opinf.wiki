@@ -404,7 +404,3 @@ volume= {56},
 year= {2024},
 }</pre></details>
 
-## Other
-
-
-
