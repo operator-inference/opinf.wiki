@@ -1,7 +1,7 @@
 ## Operator Inference methodologies
 
 
-- [B. Peherstorfer](https://cims.nyu.edu/~pehersto/), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Data-driven operator inference for nonintrusive projection-based model reduction**](https://doi.org/10.1016/j.cma.2016.03.025)  
  Computer Methods in Applied Mechanics and Engineering, 2016 <details><summary>BibTeX</summary><pre>@article{Peherstorfer2016c,
 author= {Benjamin Peherstorfer and Karen Willcox},
@@ -13,7 +13,7 @@ title= {Data-driven operator inference for nonintrusive projection-based model r
 volume= {306},
 year= {2016},
 }</pre></details>
-- [E. Qian](https://scholar.google.com/citations?user=jnHI7wQAAAAJ&hl=en), [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://cims.nyu.edu/~pehersto/), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- [E. Qian](https://scholar.google.com/citations?user=jnHI7wQAAAAJ&hl=en), [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Lift \& Learn: Physics-informed machine learning for large-scale nonlinear dynamical systems**](https://doi.org/10.1016/j.physd.2020.132401)  
  Physica D: Nonlinear Phenomena, 2020 <details><summary>BibTeX</summary><pre>@article{Qian2020,
 author= {Elizabeth Qian and Boris Kramer and Benjamin Peherstorfer and Karen Willcox},
@@ -25,7 +25,7 @@ title= {Lift \& Learn: Physics-informed machine learning for large-scale nonline
 volume= {406},
 year= {2020},
 }</pre></details>
-- [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), P. Goyal, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://cims.nyu.edu/~pehersto/), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Operator inference for non-intrusive model reduction of systems with non-polynomial nonlinear terms**](https://doi.org/10.1016/j.cma.2020.113433)  
  Computer Methods in Applied Mechanics and Engineering, 2020 <details><summary>BibTeX</summary><pre>@article{Benner2020a,
 author= {Peter Benner and Pawan Goyal and Boris Kramer and Benjamin Peherstorfer and Karen Willcox},
@@ -37,7 +37,7 @@ title= {Operator inference for non-intrusive model reduction of systems with non
 volume= {372},
 year= {2020},
 }</pre></details>
-- [S. A. McQuarrie](https://scholar.google.com/citations?user=qQ6JDJ4AAAAJ&hl=en), C. Huang, and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- [S. A. McQuarrie](https://scholar.google.com/citations?user=qQ6JDJ4AAAAJ&hl=en), [C. Huang](https://scholar.google.com/citations?user=lUXijaQAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Data-driven reduced-order models via regularised Operator Inference for a single-injector combustion process**](https://www.tandfonline.com/doi/full/10.1080/03036758.2020.1863237)  
  Journal of the Royal Society of New Zealand, 2021 <details><summary>BibTeX</summary><pre>@article{McQuarrie2021a,
 author= {Shane A McQuarrie and Cheng Huang and Karen Willcox},
@@ -48,7 +48,7 @@ publisher= {Taylor \& Francis},
 title= {Data-driven reduced-order models via regularised Operator Inference for a single-injector combustion process},
 year= {2021},
 }</pre></details>
-- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), and [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
+- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Operator inference of non-Markovian terms for learning reduced models from partially observed state trajectories**](https://link.springer.com/article/10.1007/s10915-021-01580-2)  
  Journal of Scientific Computing, 2021 <details><summary>BibTeX</summary><pre>@article{Uy2021,
 author= {Wayne Isaac Tan Uy and Benjamin Peherstorfer},
@@ -120,7 +120,7 @@ title= {Operator inference for non-intrusive model reduction with quadratic mani
 volume= {403},
 year= {2023},
 }</pre></details>
-- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), [Y. Wang](https://scholar.google.com/citations?user=jkmwEF0AAAAJ&hl=en), Y. Wen, and [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
+- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), [Y. Wang](https://scholar.google.com/citations?user=jkmwEF0AAAAJ&hl=en), Y. Wen, and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Active operator inference for learning low-dimensional dynamical-system models from noisy data**](https://doi.org/10.1137/21M1439729)  
  SIAM Journal on Scientific Computing, 2023 <details><summary>BibTeX</summary><pre>@article{Uy2023,
 author= {Wayne Isaac Tan Uy and Yuepeng Wang and Yuxiao Wen and Benjamin Peherstorfer},
@@ -133,7 +133,7 @@ title= {Active operator inference for learning low-dimensional dynamical-system 
 volume= {45},
 year= {2023},
 }</pre></details>
-- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), [D. Hartmann](https://scholar.google.de/citations?user=4XvBneEAAAAJ&hl=en), and [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
+- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), [D. Hartmann](https://scholar.google.de/citations?user=4XvBneEAAAAJ&hl=en), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Operator inference with roll outs for learning reduced models from scarce and low-quality data**](https://doi.org/10.1016/j.camwa.2023.06.012)  
  Computers \& Mathematics with Applications, 2023 <details><summary>BibTeX</summary><pre>@article{Uy2023a,
 author= {Wayne Isaac Tan Uy and Dirk Hartmann and Benjamin Peherstorfer},
@@ -145,7 +145,7 @@ title= {Operator inference with roll outs for learning reduced models from scarc
 volume= {145},
 year= {2023},
 }</pre></details>
-- Y. Filanova, I. P. Duff, P. Goyal, and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
+- Y. Filanova, [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
  [**An operator inference oriented approach for linear mechanical systems**](https://doi.org/10.1016/j.ymssp.2023.110620)  
  Mechanical Systems and Signal Processing, 2023 <details><summary>BibTeX</summary><pre>@article{Filanova2023,
 author= {Yevgeniya Filanova and Igor Pontes Duff and Pawan Goyal and Peter Benner},
@@ -161,7 +161,7 @@ year= {2023},
 ## Operator Inference Theory
 
 
-- [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
+- [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Sampling low-dimensional markovian dynamics for preasymptotically recovering reduced models from data with operator inference**](https://doi.org/10.1137/19M1292448)  
  SIAM Journal on Scientific Computing, 2020 <details><summary>BibTeX</summary><pre>@article{Peherstorfer2020a,
 author= {Benjamin Peherstorfer},
@@ -187,7 +187,7 @@ title= {Stability domains for quadratic-bilinear reduced-order models},
 volume= {20},
 year= {2021},
 }</pre></details>
-- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), and [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
+- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Probabilistic error estimation for non-intrusive reduced models learned from data of systems governed by linear parabolic partial differential equations**](https://www.esaim-m2an.org/articles/m2an/abs/2021/04/m2an200096/m2an200096.html)  
  ESAIM: Mathematical Modelling and Numerical Analysis, 2021 <details><summary>BibTeX</summary><pre>@article{Uy2021a,
 author= {Wayne Isaac Tan Uy and Benjamin Peherstorfer},
@@ -225,7 +225,7 @@ title= {Hamiltonian operator inference: Physics-preserving learning of reduced-o
 volume= {431},
 year= {2022},
 }</pre></details>
-- A. Bychkov, O. Issan, G. Pogudin, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+- A. Bychkov, [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), G. Pogudin, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems**](https://arxiv.org/abs/2303.10285)  
  arXiv, 2023 <details><summary>BibTeX</summary><pre>@article{Bychkov2023,
 author= {Andrey Bychkov and Opal Issan and Gleb Pogudin and Boris Kramer},
@@ -234,7 +234,7 @@ title= {Exact and optimal quadratization of nonlinear finite-dimensional non-aut
 volume= {2303.10285},
 year= {2023},
 }</pre></details>
-- N. Sawant, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
+- N. Sawant, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Physics-informed regularization and structure preservation for learning stable reduced models from data with operator inference**](https://doi.org/10.1016/j.cma.2022.115836)  
  Computer Methods in Applied Mechanics and Engineering, 2023 <details><summary>BibTeX</summary><pre>@article{Sawant2023,
 author= {Nihar Sawant and Boris Kramer and Benjamin Peherstorfer},
@@ -246,7 +246,7 @@ title= {Physics-informed regularization and structure preservation for learning 
 volume= {404},
 year= {2023},
 }</pre></details>
-- P. Goyal, I. P. Duff, and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
+- [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
  [**Guaranteed Stable Quadratic Models and their applications in SINDy and Operator Inference**](https://arxiv.org/abs/2308.13819)  
  arXiv, 2023 <details><summary>BibTeX</summary><pre>@article{Goyal2023,
 author= {Pawan Goyal and Igor Pontes Duff and Peter Benner},
@@ -298,7 +298,7 @@ year= {2024},
 ## Applications
 
 
-- R. Swischuk, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), C. Huang, and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- R. Swischuk, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [C. Huang](https://scholar.google.com/citations?user=lUXijaQAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Learning physics-based reduced-order models for a single-injector combustion process**](https://arc.aiaa.org/doi/10.2514/1.J058943)  
  AIAA Journal, 2020 <details><summary>BibTeX</summary><pre>@article{Swischuk2020,
 author= {Renee Swischuk and Boris Kramer and Cheng Huang and Karen Willcox},
@@ -311,7 +311,7 @@ title= {Learning physics-based reduced-order models for a single-injector combus
 volume= {58},
 year= {2020},
 }</pre></details>
-- S. Yıldız, P. Goyal, [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), and B. Karasözen  
+- S. Yıldız, [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), and B. Karasözen  
  [**Learning reduced‐order dynamics for parametrized shallow water equations from data**](https://onlinelibrary.wiley.com/doi/abs/10.1002/fld.4998)  
  International Journal for Numerical Methods in Fluids, 2021 <details><summary>BibTeX</summary><pre>@article{Suleyman2021,
 author= {Süleyman Yıldız and Pawan Goyal and Peter Benner and Bülent Karasözen},
@@ -333,7 +333,7 @@ pages= {3633},
 title= {Performance comparison of data-driven reduced models for a single-injector combustion process},
 year= {2021},
 }</pre></details>
-- [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), P. Goyal, J. Heiland, and I. P. Duff  
+- [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), J. Heiland, and [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en)  
  [**Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows**](https://etna.math.kent.edu/vol.56.2022/pp28-51.dir/pp28-51.pdf)  
  Electronic Transactions on Numerical Analysis, 2022 <details><summary>BibTeX</summary><pre>@article{Benner2020,
 author= {Peter Benner and Pawan Goyal and Jan Heiland and Igor Pontes Duff},
@@ -342,7 +342,7 @@ volume= {56},
 title= {Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows},
 year= {2022},
 }</pre></details>
-- O. Issan, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+- [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference**](https://doi.org/10.1016/j.jcp.2022.111689)  
  Journal of Computational Physics, 2023 <details><summary>BibTeX</summary><pre>@article{Issan2023,
 author= {Opal Issan and Boris Kramer},
@@ -391,7 +391,7 @@ title= {Learning physics-based models from data: perspectives from inverse probl
 volume= {30},
 year= {2021},
 }</pre></details>
-- [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://cims.nyu.edu/~pehersto/), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Learning nonlinear reduced models from data with operator inference**](https://doi.org/10.1146/annurev-fluid-121021-025220)  
  Annual Review of Fluid Mechanics, 2024 <details><summary>BibTeX</summary><pre>@article{Kramer2024,
 author= {Boris Kramer and Benjamin Peherstorfer and Karen Willcox},
