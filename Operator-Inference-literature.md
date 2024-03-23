@@ -120,7 +120,7 @@ title= {Operator inference for non-intrusive model reduction with quadratic mani
 volume= {403},
 year= {2023},
 }</pre></details>
-- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), Y. Wang, Y. Wen, and [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
+- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), [Y. Wang](https://scholar.google.com/citations?user=jkmwEF0AAAAJ&hl=en), Y. Wen, and [B. Peherstorfer](https://cims.nyu.edu/~pehersto/)  
  [**Active operator inference for learning low-dimensional dynamical-system models from noisy data**](https://doi.org/10.1137/21M1439729)  
  SIAM Journal on Scientific Computing, 2023 <details><summary>BibTeX</summary><pre>@article{Uy2023,
 author= {Wayne Isaac Tan Uy and Yuepeng Wang and Yuxiao Wen and Benjamin Peherstorfer},
@@ -213,7 +213,7 @@ title= {Preserving Lagrangian structure in data-driven reduced-order modeling of
 volume= {2203.06361},
 year= {2022},
 }</pre></details>
-- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), Z. Wang, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), [Z. Wang](https://scholar.google.com/citations?user=jkmwEF0AAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Hamiltonian operator inference: Physics-preserving learning of reduced-order models for canonical Hamiltonian systems**](https://doi.org/10.1016/j.physd.2021.133122)  
  Physica D: Nonlinear Phenomena, 2022 <details><summary>BibTeX</summary><pre>@article{Sharma2022,
 author= {Harsh Sharma and Zhu Wang and Boris Kramer},
@@ -285,7 +285,7 @@ title= {Lagrangian operator inference enhanced with structure-preserving machine
 volume= {423},
 year= {2024},
 }</pre></details>
-- Y. Geng, J. Singh, L. Ju, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and Z. Wang  
+- Y. Geng, J. Singh, L. Ju, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and [Z. Wang](https://scholar.google.com/citations?user=jkmwEF0AAAAJ&hl=en)  
  [**Gradient Preserving Operator Inference: Data-Driven Reduced-Order Models for Equations with Gradient Structure**](https://arxiv.org/abs/2401.12138)  
  arXiv, 2024 <details><summary>BibTeX</summary><pre>@article{Geng2024,
 author= {Yuwei Geng and Jasdeep Singh and Lili Ju and Boris Kramer and Zhu Wang},
