@@ -216,15 +216,6 @@ year= {2021},
 ## Operator Inference with structure
 
 
-- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
- [**Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems**](https://arxiv.org/abs/2203.06361)  
- arXiv, 2022 <details><summary>BibTeX</summary><pre>@article{Sharma2022a,
-author= {Harsh Sharma and Boris Kramer},
-journal= {arXiv},
-title= {Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems},
-volume= {2203.06361},
-year= {2022},
-}</pre></details>
 - [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), Z. Wang, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Hamiltonian operator inference: Physics-preserving learning of reduced-order models for canonical Hamiltonian systems**](https://doi.org/10.1016/j.physd.2021.133122)  
  Physica D: Nonlinear Phenomena, 2022 <details><summary>BibTeX</summary><pre>@article{Sharma2022,
@@ -235,6 +226,15 @@ pages= {133122},
 publisher= {Elsevier},
 title= {Hamiltonian operator inference: Physics-preserving learning of reduced-order models for canonical Hamiltonian systems},
 volume= {431},
+year= {2022},
+}</pre></details>
+- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+ [**Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems**](https://arxiv.org/abs/2203.06361)  
+ arXiv, 2022 <details><summary>BibTeX</summary><pre>@article{Sharma2022a,
+author= {Harsh Sharma and Boris Kramer},
+journal= {arXiv},
+title= {Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems},
+volume= {2203.06361},
 year= {2022},
 }</pre></details>
 - A. Bychkov, [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), G. Pogudin, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
