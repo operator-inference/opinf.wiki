@@ -204,7 +204,7 @@ year= {2021},
 ## Operator Inference with structure
 
 
-- H. Sharma, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems**](https://arxiv.org/abs/2203.06361)  
  arXiv, 2022 <details><summary>BibTeX</summary><pre>@article{Sharma2022a,
 author= {Harsh Sharma and Boris Kramer},
@@ -213,7 +213,7 @@ title= {Preserving Lagrangian structure in data-driven reduced-order modeling of
 volume= {2203.06361},
 year= {2022},
 }</pre></details>
-- H. Sharma, Z. Wang, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), Z. Wang, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Hamiltonian operator inference: Physics-preserving learning of reduced-order models for canonical Hamiltonian systems**](https://doi.org/10.1016/j.physd.2021.133122)  
  Physica D: Nonlinear Phenomena, 2022 <details><summary>BibTeX</summary><pre>@article{Sharma2022,
 author= {Harsh Sharma and Zhu Wang and Boris Kramer},
@@ -273,7 +273,7 @@ pages= {1012},
 title= {Energy-Preserving Reduced Operator Inference for Efficient Design and Control},
 year= {2024},
 }</pre></details>
-- H. Sharma, D. A. Najera-Flores, M. D. Todd, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), D. A. Najera-Flores, M. D. Todd, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Lagrangian operator inference enhanced with structure-preserving machine learning for nonintrusive model reduction of mechanical systems**](https://doi.org/10.1016/j.cma.2024.116865)  
  Computer Methods in Applied Mechanics and Engineering, 2024 <details><summary>BibTeX</summary><pre>@article{Sharma2024,
 author= {Harsh Sharma and David A Najera-Flores and Michael D Todd and Boris Kramer},
