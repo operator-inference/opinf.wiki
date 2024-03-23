@@ -237,15 +237,6 @@ title= {Preserving Lagrangian structure in data-driven reduced-order modeling of
 volume= {2203.06361},
 year= {2022},
 }</pre></details>
-- A. Bychkov, [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), G. Pogudin, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
- [**Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems**](https://arxiv.org/abs/2303.10285)  
- arXiv, 2023 <details><summary>BibTeX</summary><pre>@article{Bychkov2023,
-author= {Andrey Bychkov and Opal Issan and Gleb Pogudin and Boris Kramer},
-journal= {arXiv},
-title= {Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems},
-volume= {2303.10285},
-year= {2023},
-}</pre></details>
 - N. Sawant, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Physics-informed regularization and structure preservation for learning stable reduced models from data with operator inference**](https://doi.org/10.1016/j.cma.2022.115836)  
  Computer Methods in Applied Mechanics and Engineering, 2023 <details><summary>BibTeX</summary><pre>@article{Sawant2023,
@@ -256,6 +247,15 @@ pages= {115836},
 publisher= {Elsevier},
 title= {Physics-informed regularization and structure preservation for learning stable reduced models from data with operator inference},
 volume= {404},
+year= {2023},
+}</pre></details>
+- A. Bychkov, [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), G. Pogudin, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+ [**Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems**](https://arxiv.org/abs/2303.10285)  
+ arXiv, 2023 <details><summary>BibTeX</summary><pre>@article{Bychkov2023,
+author= {Andrey Bychkov and Opal Issan and Gleb Pogudin and Boris Kramer},
+journal= {arXiv},
+title= {Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems},
+volume= {2303.10285},
 year= {2023},
 }</pre></details>
 - [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
