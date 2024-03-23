@@ -1,8 +1,8 @@
 ## Surveys
 
 
-- [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en), and [K. E. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Learning nonlinear reduced models from data with operator inference**](https://doi.org/10.1146/annurev-fluid-121021-025220), Annual Review of Fluid Mechanics, 2024.<details><summary>BibTeX</summary><pre>@article{Kramer2024,
-author= {Boris Kramer and Benjamin Peherstorfer and Karen E Willcox},
+- [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Learning nonlinear reduced models from data with operator inference**](https://doi.org/10.1146/annurev-fluid-121021-025220), Annual Review of Fluid Mechanics, 2024.<details><summary>BibTeX</summary><pre>@article{Kramer2024,
+author= {Boris Kramer and Benjamin Peherstorfer and Karen Willcox},
 issn= {0066-4189},
 journal= {Annual Review of Fluid Mechanics},
 pages= {521-548},
@@ -45,8 +45,8 @@ title= {Lift \& Learn: Physics-informed machine learning for large-scale nonline
 volume= {406},
 year= {2020},
 }</pre></details>
-- S. A. McQuarrie, C. Huang, and [K. E. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Data-driven reduced-order models via regularised Operator Inference for a single-injector combustion process**](https://www.tandfonline.com/doi/full/10.1080/03036758.2020.1863237), Journal of the Royal Society of New Zealand, 2021.<details><summary>BibTeX</summary><pre>@article{McQuarrie2021a,
-author= {Shane A McQuarrie and Cheng Huang and Karen E Willcox},
+- S. A. McQuarrie, C. Huang, and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Data-driven reduced-order models via regularised Operator Inference for a single-injector combustion process**](https://www.tandfonline.com/doi/full/10.1080/03036758.2020.1863237), Journal of the Royal Society of New Zealand, 2021.<details><summary>BibTeX</summary><pre>@article{McQuarrie2021a,
+author= {Shane A McQuarrie and Cheng Huang and Karen Willcox},
 issn= {0303-6758},
 journal= {Journal of the Royal Society of New Zealand},
 pages= {1-18},
@@ -76,8 +76,8 @@ title= {Reduced operator inference for nonlinear partial differential equations}
 volume= {44},
 year= {2022},
 }</pre></details>
-- S. A. McQuarrie, P. Khodabakhshi, and [K. E. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Nonintrusive reduced-order models for parametric partial differential equations via data-driven operator inference**](https://doi.org/10.1137/21M1452810), SIAM Journal on Scientific Computing, 2023.<details><summary>BibTeX</summary><pre>@article{McQuarrie2023,
-author= {Shane A McQuarrie and Parisa Khodabakhshi and Karen E Willcox},
+- S. A. McQuarrie, P. Khodabakhshi, and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Nonintrusive reduced-order models for parametric partial differential equations via data-driven operator inference**](https://doi.org/10.1137/21M1452810), SIAM Journal on Scientific Computing, 2023.<details><summary>BibTeX</summary><pre>@article{McQuarrie2023,
+author= {Shane A McQuarrie and Parisa Khodabakhshi and Karen Willcox},
 issn= {1064-8275},
 issue= {4},
 journal= {SIAM Journal on Scientific Computing},
@@ -107,8 +107,8 @@ title= {Operator inference for non-intrusive model reduction of systems with non
 volume= {372},
 year= {2020},
 }</pre></details>
-- M. Guo, S. A. McQuarrie, and [K. E. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Bayesian operator inference for data-driven reduced-order modeling**](https://doi.org/10.1016/j.cma.2022.115336), Computer Methods in Applied Mechanics and Engineering, 2022.<details><summary>BibTeX</summary><pre>@article{Guo2022,
-author= {Mengwu Guo and Shane A McQuarrie and Karen E Willcox},
+- M. Guo, S. A. McQuarrie, and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), [**Bayesian operator inference for data-driven reduced-order modeling**](https://doi.org/10.1016/j.cma.2022.115336), Computer Methods in Applied Mechanics and Engineering, 2022.<details><summary>BibTeX</summary><pre>@article{Guo2022,
+author= {Mengwu Guo and Shane A McQuarrie and Karen Willcox},
 issn= {0045-7825},
 journal= {Computer Methods in Applied Mechanics and Engineering},
 pages= {115336},
@@ -328,8 +328,8 @@ title= {Reduced-order modeling of the two-dimensional Rayleigh–Bénard convect
 volume= {126},
 year= {2023},
 }</pre></details>
-- B. G. Zastrow, A. Chaudhuri, [K. E. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), A. S. Ashley, and M. C. Henson, [**Data-driven Model Reduction via Operator Inference for Coupled Aeroelastic Flutter**](https://arc.aiaa.org/doi/10.2514/6.2023-0330), AIAA Scitech 2023 Forum, 2023.<details><summary>BibTeX</summary><pre>@inproceedings{Zastrow2023,
-author= {Benjamin G Zastrow and Anirban Chaudhuri and Karen E Willcox and Anthony S Ashley and Michael C Henson},
+- B. G. Zastrow, A. Chaudhuri, [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en), A. S. Ashley, and M. C. Henson, [**Data-driven Model Reduction via Operator Inference for Coupled Aeroelastic Flutter**](https://arc.aiaa.org/doi/10.2514/6.2023-0330), AIAA Scitech 2023 Forum, 2023.<details><summary>BibTeX</summary><pre>@inproceedings{Zastrow2023,
+author= {Benjamin G Zastrow and Anirban Chaudhuri and Karen Willcox and Anthony S Ashley and Michael C Henson},
 journal= {AIAA Scitech 2023 Forum},
 pages= {0330},
 title= {Data-driven Model Reduction via Operator Inference for Coupled Aeroelastic Flutter},
