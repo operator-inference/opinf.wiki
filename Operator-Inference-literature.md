@@ -61,7 +61,7 @@ title= {Operator inference of non-Markovian terms for learning reduced models fr
 volume= {88},
 year= {2021},
 }</pre></details>
-- [E. Qian](https://scholar.google.com/citations?user=jnHI7wQAAAAJ&hl=en), I. Farcas, and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- [E. Qian](https://scholar.google.com/citations?user=jnHI7wQAAAAJ&hl=en), [I. Farcas](https://scholar.google.com/citations?user=Cts5ePIAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Reduced operator inference for nonlinear partial differential equations**](https://doi.org/10.1137/21M1393972)  
  SIAM Journal on Scientific Computing, 2022 <details><summary>BibTeX</summary><pre>@article{Qian2022,
 author= {Elizabeth Qian and Ionut-Gabriel Farcas and Karen Willcox},
@@ -74,7 +74,7 @@ title= {Reduced operator inference for nonlinear partial differential equations}
 volume= {44},
 year= {2022},
 }</pre></details>
-- M. Guo, [S. A. McQuarrie](https://scholar.google.com/citations?user=qQ6JDJ4AAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
+- [M. Guo](https://scholar.google.com/citations?user=eON6MykAAAAJ&hl=en), [S. A. McQuarrie](https://scholar.google.com/citations?user=qQ6JDJ4AAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Bayesian operator inference for data-driven reduced-order modeling**](https://doi.org/10.1016/j.cma.2022.115336)  
  Computer Methods in Applied Mechanics and Engineering, 2022 <details><summary>BibTeX</summary><pre>@article{Guo2022,
 author= {Mengwu Guo and Shane A McQuarrie and Karen Willcox},
