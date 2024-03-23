@@ -170,7 +170,7 @@ volume= {200},
 year= {2023},
 }</pre></details>
 
-## Operator Inference Theory
+## Operator Inference theory
 
 
 - [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
