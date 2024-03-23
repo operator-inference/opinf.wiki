@@ -145,6 +145,18 @@ title= {Operator inference with roll outs for learning reduced models from scarc
 volume= {145},
 year= {2023},
 }</pre></details>
+- [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+ [**Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference**](https://doi.org/10.1016/j.jcp.2022.111689)  
+ Journal of Computational Physics, 2023 <details><summary>BibTeX</summary><pre>@article{Issan2023,
+author= {Opal Issan and Boris Kramer},
+issn= {0021-9991},
+journal= {Journal of Computational Physics},
+pages= {111689},
+publisher= {Elsevier},
+title= {Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference},
+volume= {473},
+year= {2023},
+}</pre></details>
 - Y. Filanova, [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
  [**An operator inference oriented approach for linear mechanical systems**](https://doi.org/10.1016/j.ymssp.2023.110620)  
  Mechanical Systems and Signal Processing, 2023 <details><summary>BibTeX</summary><pre>@article{Filanova2023,
@@ -341,18 +353,6 @@ journal= {Electronic Transactions on Numerical Analysis},
 volume= {56},
 title= {Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows},
 year= {2022},
-}</pre></details>
-- [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
- [**Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference**](https://doi.org/10.1016/j.jcp.2022.111689)  
- Journal of Computational Physics, 2023 <details><summary>BibTeX</summary><pre>@article{Issan2023,
-author= {Opal Issan and Boris Kramer},
-issn= {0021-9991},
-journal= {Journal of Computational Physics},
-pages= {111689},
-publisher= {Elsevier},
-title= {Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference},
-volume= {473},
-year= {2023},
 }</pre></details>
 - P. R. B. Rocha, J. L. d. S. Almeida, M. S. d. P. Gomes, and A. C. N. Junior  
  [**Reduced-order modeling of the two-dimensional Rayleigh–Bénard convection flow through a non-intrusive operator inference**](https://doi.org/10.1016/j.engappai.2023.106923)  
