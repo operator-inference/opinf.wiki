@@ -157,18 +157,6 @@ title= {Predicting solar wind streams from the inner-heliosphere to Earth via sh
 volume= {473},
 year= {2023},
 }</pre></details>
-- Y. Filanova, [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
- [**An operator inference oriented approach for linear mechanical systems**](https://doi.org/10.1016/j.ymssp.2023.110620)  
- Mechanical Systems and Signal Processing, 2023 <details><summary>BibTeX</summary><pre>@article{Filanova2023,
-author= {Yevgeniya Filanova and Igor Pontes Duff and Pawan Goyal and Peter Benner},
-issn= {0888-3270},
-journal= {Mechanical Systems and Signal Processing},
-pages= {110620},
-publisher= {Elsevier},
-title= {An operator inference oriented approach for linear mechanical systems},
-volume= {200},
-year= {2023},
-}</pre></details>
 
 ## Operator Inference theory
 
@@ -228,15 +216,6 @@ title= {Hamiltonian operator inference: Physics-preserving learning of reduced-o
 volume= {431},
 year= {2022},
 }</pre></details>
-- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
- [**Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems**](https://arxiv.org/abs/2203.06361)  
- arXiv, 2022 <details><summary>BibTeX</summary><pre>@article{Sharma2022a,
-author= {Harsh Sharma and Boris Kramer},
-journal= {arXiv},
-title= {Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems},
-volume= {2203.06361},
-year= {2022},
-}</pre></details>
 - N. Sawant, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Physics-informed regularization and structure preservation for learning stable reduced models from data with operator inference**](https://doi.org/10.1016/j.cma.2022.115836)  
  Computer Methods in Applied Mechanics and Engineering, 2023 <details><summary>BibTeX</summary><pre>@article{Sawant2023,
@@ -249,15 +228,6 @@ title= {Physics-informed regularization and structure preservation for learning 
 volume= {404},
 year= {2023},
 }</pre></details>
-- A. Bychkov, [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), G. Pogudin, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
- [**Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems**](https://arxiv.org/abs/2303.10285)  
- arXiv, 2023 <details><summary>BibTeX</summary><pre>@article{Bychkov2023,
-author= {Andrey Bychkov and Opal Issan and Gleb Pogudin and Boris Kramer},
-journal= {arXiv},
-title= {Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems},
-volume= {2303.10285},
-year= {2023},
-}</pre></details>
 - [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
  [**Guaranteed Stable Quadratic Models and their applications in SINDy and Operator Inference**](https://arxiv.org/abs/2308.13819)  
  arXiv, 2023 <details><summary>BibTeX</summary><pre>@article{Goyal2023,
@@ -265,6 +235,18 @@ author= {Pawan Goyal and Igor Pontes Duff and Peter Benner},
 journal= {arXiv},
 volume= {arXiv:2308.13819},
 title= {Guaranteed Stable Quadratic Models and their applications in SINDy and Operator Inference},
+year= {2023},
+}</pre></details>
+- Y. Filanova, [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
+ [**An operator inference oriented approach for linear mechanical systems**](https://doi.org/10.1016/j.ymssp.2023.110620)  
+ Mechanical Systems and Signal Processing, 2023 <details><summary>BibTeX</summary><pre>@article{Filanova2023,
+author= {Yevgeniya Filanova and Igor Pontes Duff and Pawan Goyal and Peter Benner},
+issn= {0888-3270},
+journal= {Mechanical Systems and Signal Processing},
+pages= {110620},
+publisher= {Elsevier},
+title= {An operator inference oriented approach for linear mechanical systems},
+volume= {200},
 year= {2023},
 }</pre></details>
 - A. Gruber, and I. Tezaur  
@@ -284,6 +266,26 @@ journal= {AIAA SCITECH 2024 Forum},
 pages= {1012},
 title= {Energy-Preserving Reduced Operator Inference for Efficient Design and Control},
 year= {2024},
+}</pre></details>
+- A. Bychkov, [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), G. Pogudin, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+ [**Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems**](https://arxiv.org/abs/2303.10285)  
+ SIAM Journal of Applied Dynamical Systems, 2024 <details><summary>BibTeX</summary><pre>@article{Bychkov2023,
+author= {Andrey Bychkov and Opal Issan and Gleb Pogudin and Boris Kramer},
+title= {Exact and optimal quadratization of nonlinear finite-dimensional non-autonomous dynamical systems},
+journal= {SIAM Journal of Applied Dynamical Systems},
+volume= {},
+pages= {},
+year= {2024},
+}</pre></details>
+- [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+ [**Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems**](https://doi.org/10.1016/j.physd.2024.134128)  
+ Physica D: Nonlinear Phenomena, 2024 <details><summary>BibTeX</summary><pre>@article{Sharma2022a,
+author= {Harsh Sharma and Boris Kramer},
+journal= {Physica D: Nonlinear Phenomena},
+volume= {},
+pages= {134128},
+year= {2024},
+title= {Preserving Lagrangian structure in data-driven reduced-order modeling of large-scale mechanical systems},
 }</pre></details>
 - [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), D. A. Najera-Flores, M. D. Todd, and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Lagrangian operator inference enhanced with structure-preserving machine learning for nonintrusive model reduction of mechanical systems**](https://doi.org/10.1016/j.cma.2024.116865)  
@@ -353,6 +355,14 @@ journal= {Electronic Transactions on Numerical Analysis},
 volume= {56},
 title= {Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows},
 year= {2022},
+}</pre></details>
+- I. Adibnazari, [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), J. C. Torralba, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and M. T. Tolley  
+ [**Full-Body Optimal Control of a Swimming Soft Robot Enabled by Data-Driven Model Reduction**](https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/2/5230/files/2023/09/28_SCR_23_Iman_Adibnazari.pdf)  
+ 2023 Southern California Robotics (SCR) Symposium, September 14-15, 2023, 2023 <details><summary>BibTeX</summary><pre>@article{AdiShaTorKraTol_Soft_Robot_DDROM_SCR2023,
+author= {I. Adibnazari and H. Sharma and J. Cervera Torralba and B. Kramer and M. T. Tolley},
+journal= {2023 Southern California Robotics (SCR) Symposium, September 14-15, 2023},
+title= {Full-Body Optimal Control of a Swimming Soft Robot Enabled by Data-Driven Model Reduction},
+year= {2023},
 }</pre></details>
 - P. R. B. Rocha, J. L. d. S. Almeida, M. S. d. P. Gomes, and A. C. N. Junior  
  [**Reduced-order modeling of the two-dimensional Rayleigh–Bénard convection flow through a non-intrusive operator inference**](https://doi.org/10.1016/j.engappai.2023.106923)  
