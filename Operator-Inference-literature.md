@@ -188,6 +188,16 @@ title= {Operator inference with roll outs for learning reduced models from scarc
 volume= {145},
 year= {2023},
 }</pre></details>
+- [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), J. Heiland, and [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en)  
+ [**A quadratic decoder approach to nonintrusive reduced-order modeling of nonlinear dynamical systems**](https://onlinelibrary.wiley.com/doi/abs/10.1002/pamm.202200049)  
+ PAMM, 2023 <details><summary>BibTeX</summary><pre>@article{https://doi.org/10.1002/pamm.202200049,
+author= {Peter Benner and Pawan Goyal and Jan Heiland and Igor Pontes Duff},
+title= {A quadratic decoder approach to nonintrusive reduced-order modeling of nonlinear dynamical systems},
+journal= {PAMM},
+volume= {23},
+number= {1},
+year= {2023},
+}</pre></details>
 
 ## Operator Inference theory
 
