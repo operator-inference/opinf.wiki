@@ -249,7 +249,7 @@ title= {An operator inference oriented approach for linear mechanical systems},
 volume= {200},
 year= {2023},
 }</pre></details>
-- A. Gruber, and I. Tezaur  
+- A. Gruber, and [I. Tezaur](https://scholar.google.com/citations?user=Q3fx78kAAAAJ&hl=en)  
  [**Canonical and Noncanonical Hamiltonian Operator Inference**](https://doi.org/10.1016/j.cma.2023.116334)  
  Computer Methods in Applied Mechanics and Engineering, 2023 <details><summary>BibTeX</summary><pre>@article{Gruber2023,
 author= {Anthony Gruber and Irina Tezaur},
