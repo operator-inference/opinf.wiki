@@ -61,6 +61,15 @@ title= {Operator inference of non-Markovian terms for learning reduced models fr
 volume= {88},
 year= {2021},
 }</pre></details>
+- [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), J. Heiland, and [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en)  
+ [**Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows**](https://etna.math.kent.edu/vol.56.2022/pp28-51.dir/pp28-51.pdf)  
+ Electronic Transactions on Numerical Analysis, 2022 <details><summary>BibTeX</summary><pre>@article{Benner2020,
+author= {Peter Benner and Pawan Goyal and Jan Heiland and Igor Pontes Duff},
+journal= {Electronic Transactions on Numerical Analysis},
+volume= {56},
+title= {Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows},
+year= {2022},
+}</pre></details>
 - [E. Qian](https://scholar.google.com/citations?user=jnHI7wQAAAAJ&hl=en), [I. Farcas](https://scholar.google.com/citations?user=Cts5ePIAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Reduced operator inference for nonlinear partial differential equations**](https://doi.org/10.1137/21M1393972)  
  SIAM Journal on Scientific Computing, 2022 <details><summary>BibTeX</summary><pre>@article{Qian2022,
@@ -346,15 +355,6 @@ journal= {AIAA Propulsion and Energy 2021 Forum},
 pages= {3633},
 title= {Performance comparison of data-driven reduced models for a single-injector combustion process},
 year= {2021},
-}</pre></details>
-- [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), J. Heiland, and [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en)  
- [**Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows**](https://etna.math.kent.edu/vol.56.2022/pp28-51.dir/pp28-51.pdf)  
- Electronic Transactions on Numerical Analysis, 2022 <details><summary>BibTeX</summary><pre>@article{Benner2020,
-author= {Peter Benner and Pawan Goyal and Jan Heiland and Igor Pontes Duff},
-journal= {Electronic Transactions on Numerical Analysis},
-volume= {56},
-title= {Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows},
-year= {2022},
 }</pre></details>
 - I. Adibnazari, [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), J. C. Torralba, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and M. T. Tolley  
  [**Full-Body Optimal Control of a Swimming Soft Robot Enabled by Data-Driven Model Reduction**](https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/2/5230/files/2023/09/28_SCR_23_Iman_Adibnazari.pdf)  
