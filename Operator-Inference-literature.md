@@ -95,6 +95,18 @@ volume= {2206.01604},
 title= {Non-Intrusive Reduced Models based on Operator Inference for Chaotic Systems},
 year= {2022},
 }</pre></details>
+- [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
+ [**Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference**](https://doi.org/10.1016/j.jcp.2022.111689)  
+ Journal of Computational Physics, 2023 <details><summary>BibTeX</summary><pre>@article{Issan2023,
+author= {Opal Issan and Boris Kramer},
+issn= {0021-9991},
+journal= {Journal of Computational Physics},
+pages= {111689},
+publisher= {Elsevier},
+title= {Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference},
+volume= {473},
+year= {2023},
+}</pre></details>
 - [S. A. McQuarrie](https://scholar.google.com/citations?user=qQ6JDJ4AAAAJ&hl=en), [P. Khodabakhshi](https://scholar.google.com/citations?user=lYr_g-MAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Nonintrusive reduced-order models for parametric partial differential equations via data-driven operator inference**](https://doi.org/10.1137/21M1452810)  
  SIAM Journal on Scientific Computing, 2023 <details><summary>BibTeX</summary><pre>@article{McQuarrie2023,
@@ -143,18 +155,6 @@ pages= {224-239},
 publisher= {Elsevier},
 title= {Operator inference with roll outs for learning reduced models from scarce and low-quality data},
 volume= {145},
-year= {2023},
-}</pre></details>
-- [O. Issan](https://scholar.google.com/citations?user=eEIe19oAAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
- [**Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference**](https://doi.org/10.1016/j.jcp.2022.111689)  
- Journal of Computational Physics, 2023 <details><summary>BibTeX</summary><pre>@article{Issan2023,
-author= {Opal Issan and Boris Kramer},
-issn= {0021-9991},
-journal= {Journal of Computational Physics},
-pages= {111689},
-publisher= {Elsevier},
-title= {Predicting solar wind streams from the inner-heliosphere to Earth via shifted operator inference},
-volume= {473},
 year= {2023},
 }</pre></details>
 
