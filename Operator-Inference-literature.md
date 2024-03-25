@@ -358,9 +358,9 @@ year= {2022},
 }</pre></details>
 - I. Adibnazari, [H. Sharma](https://scholar.google.com/citations?user=Pb-tL5oAAAAJ&hl=en), J. C. Torralba, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and M. T. Tolley  
  [**Full-Body Optimal Control of a Swimming Soft Robot Enabled by Data-Driven Model Reduction**](https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/2/5230/files/2023/09/28_SCR_23_Iman_Adibnazari.pdf)  
- 2023 Southern California Robotics (SCR) Symposium, September 14-15, 2023, 2023 <details><summary>BibTeX</summary><pre>@article{AdiShaTorKraTol_Soft_Robot_DDROM_SCR2023,
+ 2023 Southern California Robotics (SCR) Symposium, 2023 <details><summary>BibTeX</summary><pre>@article{AdiShaTorKraTol_Soft_Robot_DDROM_SCR2023,
 author= {I. Adibnazari and H. Sharma and J. Cervera Torralba and B. Kramer and M. T. Tolley},
-journal= {2023 Southern California Robotics (SCR) Symposium, September 14-15, 2023},
+journal= {2023 Southern California Robotics (SCR) Symposium},
 title= {Full-Body Optimal Control of a Swimming Soft Robot Enabled by Data-Driven Model Reduction},
 year= {2023},
 }</pre></details>
