@@ -37,6 +37,19 @@ title= {Operator inference for non-intrusive model reduction of systems with non
 volume= {372},
 year= {2020},
 }</pre></details>
+- S. Yıldız, [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), and B. Karasözen  
+ [**Learning reduced‐order dynamics for parametrized shallow water equations from data**](https://onlinelibrary.wiley.com/doi/abs/10.1002/fld.4998)  
+ International Journal for Numerical Methods in Fluids, 2021 <details><summary>BibTeX</summary><pre>@article{Suleyman2021,
+author= {Süleyman Yıldız and Pawan Goyal and Peter Benner and Bülent Karasözen},
+issn= {0271-2091},
+issue= {8},
+journal= {International Journal for Numerical Methods in Fluids},
+pages= {2803-2821},
+publisher= {Wiley Online Library},
+title= {Learning reduced‐order dynamics for parametrized shallow water equations from data},
+volume= {93},
+year= {2021},
+}</pre></details>
 - [S. A. McQuarrie](https://scholar.google.com/citations?user=qQ6JDJ4AAAAJ&hl=en), [C. Huang](https://scholar.google.com/citations?user=lUXijaQAAAAJ&hl=en), and [K. Willcox](https://scholar.google.com/citations?user=axvGyXoAAAAJ&hl=en)  
  [**Data-driven reduced-order models via regularised Operator Inference for a single-injector combustion process**](https://www.tandfonline.com/doi/full/10.1080/03036758.2020.1863237)  
  Journal of the Royal Society of New Zealand, 2021 <details><summary>BibTeX</summary><pre>@article{McQuarrie2021a,
@@ -333,19 +346,6 @@ publisher= {American Institute of Aeronautics and Astronautics},
 title= {Learning physics-based reduced-order models for a single-injector combustion process},
 volume= {58},
 year= {2020},
-}</pre></details>
-- S. Yıldız, [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), and B. Karasözen  
- [**Learning reduced‐order dynamics for parametrized shallow water equations from data**](https://onlinelibrary.wiley.com/doi/abs/10.1002/fld.4998)  
- International Journal for Numerical Methods in Fluids, 2021 <details><summary>BibTeX</summary><pre>@article{Suleyman2021,
-author= {Süleyman Yıldız and Pawan Goyal and Peter Benner and Bülent Karasözen},
-issn= {0271-2091},
-issue= {8},
-journal= {International Journal for Numerical Methods in Fluids},
-pages= {2803-2821},
-publisher= {Wiley Online Library},
-title= {Learning reduced‐order dynamics for parametrized shallow water equations from data},
-volume= {93},
-year= {2021},
 }</pre></details>
 - P. Jain, [S. McQuarrie](https://scholar.google.com/citations?user=qQ6JDJ4AAAAJ&hl=en), and [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao)  
  [**Performance comparison of data-driven reduced models for a single-injector combustion process**](https://arc.aiaa.org/doi/10.2514/6.2021-3633)  
