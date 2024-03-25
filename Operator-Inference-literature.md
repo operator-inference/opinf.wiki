@@ -37,6 +37,19 @@ title= {Operator inference for non-intrusive model reduction of systems with non
 volume= {372},
 year= {2020},
 }</pre></details>
+- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
+ [**Operator inference of non-Markovian terms for learning reduced models from partially observed state trajectories**](https://link.springer.com/article/10.1007/s10915-021-01580-2)  
+ Journal of Scientific Computing, 2021 <details><summary>BibTeX</summary><pre>@article{Uy2021,
+author= {Wayne Isaac Tan Uy and Benjamin Peherstorfer},
+issn= {1573-7691},
+issue= {3},
+journal= {Journal of Scientific Computing},
+pages= {1-31},
+publisher= {Springer},
+title= {Operator inference of non-Markovian terms for learning reduced models from partially observed state trajectories},
+volume= {88},
+year= {2021},
+}</pre></details>
 - S. Yıldız, [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), and B. Karasözen  
  [**Learning reduced‐order dynamics for parametrized shallow water equations from data**](https://onlinelibrary.wiley.com/doi/abs/10.1002/fld.4998)  
  International Journal for Numerical Methods in Fluids, 2021 <details><summary>BibTeX</summary><pre>@article{Suleyman2021,
@@ -59,19 +72,6 @@ journal= {Journal of the Royal Society of New Zealand},
 pages= {1-18},
 publisher= {Taylor \& Francis},
 title= {Data-driven reduced-order models via regularised Operator Inference for a single-injector combustion process},
-year= {2021},
-}</pre></details>
-- [W. I. T. Uy](https://scholar.google.com/citations?user=hNN_KRQAAAAJ&hl=en), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
- [**Operator inference of non-Markovian terms for learning reduced models from partially observed state trajectories**](https://link.springer.com/article/10.1007/s10915-021-01580-2)  
- Journal of Scientific Computing, 2021 <details><summary>BibTeX</summary><pre>@article{Uy2021,
-author= {Wayne Isaac Tan Uy and Benjamin Peherstorfer},
-issn= {1573-7691},
-issue= {3},
-journal= {Journal of Scientific Computing},
-pages= {1-31},
-publisher= {Springer},
-title= {Operator inference of non-Markovian terms for learning reduced models from partially observed state trajectories},
-volume= {88},
 year= {2021},
 }</pre></details>
 - [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), J. Heiland, and [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en)  
