@@ -238,6 +238,18 @@ title= {Hamiltonian operator inference: Physics-preserving learning of reduced-o
 volume= {431},
 year= {2022},
 }</pre></details>
+- Y. Filanova, [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
+ [**An operator inference oriented approach for linear mechanical systems**](https://doi.org/10.1016/j.ymssp.2023.110620)  
+ Mechanical Systems and Signal Processing, 2023 <details><summary>BibTeX</summary><pre>@article{Filanova2023,
+author= {Yevgeniya Filanova and Igor Pontes Duff and Pawan Goyal and Peter Benner},
+issn= {0888-3270},
+journal= {Mechanical Systems and Signal Processing},
+pages= {110620},
+publisher= {Elsevier},
+title= {An operator inference oriented approach for linear mechanical systems},
+volume= {200},
+year= {2023},
+}</pre></details>
 - N. Sawant, [B. Kramer](https://scholar.google.com/citations?user=yfmbPNoAAAAJ&hl=en&oi=ao), and [B. Peherstorfer](https://scholar.google.com/citations?user=C81WhlkAAAAJ&hl=en)  
  [**Physics-informed regularization and structure preservation for learning stable reduced models from data with operator inference**](https://doi.org/10.1016/j.cma.2022.115836)  
  Computer Methods in Applied Mechanics and Engineering, 2023 <details><summary>BibTeX</summary><pre>@article{Sawant2023,
@@ -257,18 +269,6 @@ author= {Pawan Goyal and Igor Pontes Duff and Peter Benner},
 journal= {arXiv},
 volume= {arXiv:2308.13819},
 title= {Guaranteed Stable Quadratic Models and their applications in SINDy and Operator Inference},
-year= {2023},
-}</pre></details>
-- Y. Filanova, [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
- [**An operator inference oriented approach for linear mechanical systems**](https://doi.org/10.1016/j.ymssp.2023.110620)  
- Mechanical Systems and Signal Processing, 2023 <details><summary>BibTeX</summary><pre>@article{Filanova2023,
-author= {Yevgeniya Filanova and Igor Pontes Duff and Pawan Goyal and Peter Benner},
-issn= {0888-3270},
-journal= {Mechanical Systems and Signal Processing},
-pages= {110620},
-publisher= {Elsevier},
-title= {An operator inference oriented approach for linear mechanical systems},
-volume= {200},
 year= {2023},
 }</pre></details>
 - A. Gruber, and [I. Tezaur](https://scholar.google.com/citations?user=Q3fx78kAAAAJ&hl=en)  
