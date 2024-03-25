@@ -74,6 +74,15 @@ publisher= {Taylor \& Francis},
 title= {Data-driven reduced-order models via regularised Operator Inference for a single-injector combustion process},
 year= {2021},
 }</pre></details>
+- [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), and [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en)  
+ [**LQResNet: A Deep Neural Network Architecture for Learning Dynamic Processes**](https://arxiv.org/abs/2103.02249)  
+ arXiv, 2021 <details><summary>BibTeX</summary><pre>@article{goyal2021lqresnet,
+title= {LQResNet: A Deep Neural Network Architecture for Learning Dynamic Processes},
+author= {Pawan Goyal and Peter Benner},
+year= {2021},
+volume= {2103.02249},
+journal= {arXiv},
+}</pre></details>
 - [P. Benner](https://scholar.google.com/citations?user=6zcRrC4AAAAJ&hl=en), [P. Goyal](https://scholar.google.com/citations?user=9rEfaRwAAAAJ&hl=en), J. Heiland, and [I. P. Duff](https://scholar.google.com/citations?user=OAkPFdkAAAAJ&hl=en)  
  [**Operator Inference and Physics-Informed Learning of Low-Dimensional Models for Incompressible Flows**](https://etna.math.kent.edu/vol.56.2022/pp28-51.dir/pp28-51.pdf)  
  Electronic Transactions on Numerical Analysis, 2022 <details><summary>BibTeX</summary><pre>@article{Benner2020,
