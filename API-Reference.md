@@ -1,3 +1,9 @@
+## ⚠️ We've Moved! ⚠️
+
+This API is the old documentation for [`rom_operator_inference`](https://pypi.org/project/rom-operator-inference/) version 1.2.1, which has been retired and superseded by [`opinf`](https://pypi.org/project/opinf/).
+[**See the current documentation here**](https://operator-inference.github.io/opinf).
+
+
 This page contains code documentation for `rom_operator_inference` classes and functions.
 [The code itself](../rom_operator_inference/) is also internally documented and can be accessed on the fly with dynamic object introspection, e.g.,
 
