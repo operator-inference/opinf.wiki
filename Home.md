@@ -1,7 +1,7 @@
 ### ⚠️ We've Moved! ⚠️
 
-This is the documentation for [`rom_operator_inference`](https://pypi.org/project/rom-operator-inference/) version 1.2.1, which has been superseded by [`opinf`](https://pypi.org/project/opinf/).
-[**See the current documentation here**](https://Willcox-Research-Group.github.io/rom-operator-inference-Python3).
+This is the documentation for [`rom_operator_inference`](https://pypi.org/project/rom-operator-inference/) version 1.2.1, which has been retired and superseded by [`opinf`](https://pypi.org/project/opinf/).
+[**See the current documentation here**](https://operator-inference.github.io/opinf).
 
 ### rom_operator_inference Wiki
 
